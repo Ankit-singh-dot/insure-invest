@@ -6,30 +6,30 @@ export function Values() {
   return (
     <section
       id="values"
-      className="relative bg-ink py-24 text-paper md:py-36"
+      className="relative bg-navy py-24 text-paper md:py-36"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <SectionLabel index="03" tone="light">
+        <SectionLabel tone="light">
           Values &amp; philosophy
         </SectionLabel>
 
-        <div className="mt-14 grid gap-14 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-7">
-            <h2 className="serif text-[clamp(2.4rem,5.6vw,5.25rem)] leading-[1] tracking-[-0.03em]">
+        <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <h2 className="serif text-[clamp(2.1rem,4.4vw,4.1rem)] leading-[1] tracking-[-0.03em]">
               <MaskLines
                 lines={[
                   "Have you seen",
                   <span key="k1">
                     <span className="italic">Hera Pheri</span>?
                   </span>,
-                  <span key="c" className="text-paper/45">
+                  <span key="c" className="text-paper/60">
                     Classic, right?
                   </span>,
                 ]}
               />
             </h2>
 
-            <div className="mt-12 grid gap-8 text-[16px] leading-relaxed text-paper/70 sm:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-8 text-[16px] leading-relaxed text-paper/80 sm:grid-cols-2">
               <Reveal>
                 <p>
                   Do you know what made it such a classic? It wasn&apos;t just
@@ -52,32 +52,29 @@ export function Values() {
             </div>
           </div>
 
-          <div className="md:col-span-4 md:col-start-9">
+          <div className="lg:col-span-4 lg:col-start-9">
             <ParallaxImage
-              src="/images/brand/archive-office.jpg"
-              alt="A woman leaning against a desk in front of tall shelves of files"
-              sizes="(min-width: 768px) 30vw, 100vw"
+              src="/images/web/growth-glass.jpg"
+              alt="Glass columns of rising height, each topped with gold"
+              sizes="(min-width: 1024px) 30vw, 100vw"
               strength={10}
-              className="aspect-[3/4] rounded-[4px] bg-ink-2"
+              className="aspect-[3/4] rounded-[4px] bg-ink/20 sm:aspect-[16/10] lg:aspect-[3/4]"
             />
           </div>
         </div>
 
-        <ol className="mt-24 grid border-t border-paper/15 sm:grid-cols-2 lg:grid-cols-4 md:mt-32">
+        <ol className="mt-24 grid grid-cols-1 border-t border-paper/20 sm:grid-cols-2 lg:grid-cols-4 md:mt-32">
           {values.map((v, i) => (
             <Reveal
               as="li"
               key={v.title}
               delay={i * 0.08}
-              className="group relative border-b border-paper/15 py-10 pr-6 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:pl-6 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
+              className="group relative border-b border-paper/20 py-10 pr-6 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:pl-6 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
             >
-              <span className="font-mono text-[11px] tracking-[0.16em] text-paper/45">
-                0{i + 1}
-              </span>
-              <h3 className="serif mt-10 text-3xl tracking-tight transition-colors duration-500 group-hover:text-navy-soft">
+              <h3 className="serif text-[1.7rem] tracking-tight transition-colors duration-500 group-hover:text-paper">
                 {v.title}
               </h3>
-              <p className="mt-4 text-[14.5px] leading-relaxed text-paper/60">
+              <p className="mt-4 text-[14.5px] leading-relaxed text-paper/75">
                 {v.body}
               </p>
             </Reveal>

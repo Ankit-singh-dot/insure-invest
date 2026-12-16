@@ -28,9 +28,9 @@ function Portrait({
             className="photo photo-warm object-cover object-top transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.03]"
           />
         </div>
-        <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-rule pt-4">
+        <figcaption className="mt-4 flex flex-col gap-1.5 border-t border-rule pt-4">
           <span className="serif text-2xl tracking-tight">{name}</span>
-          <span className="text-right font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
             {role}
           </span>
         </figcaption>
@@ -43,11 +43,11 @@ export function Story() {
   return (
     <section id="story" className="relative overflow-hidden bg-paper-2 py-24 md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="grid gap-8 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-3">
-            <SectionLabel index="02">Our story</SectionLabel>
+            <SectionLabel>Our story</SectionLabel>
           </div>
-          <h2 className="serif text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.98] tracking-[-0.03em] md:col-span-9">
+          <h2 className="serif text-[clamp(2.3rem,5vw,4.75rem)] leading-[0.98] tracking-[-0.03em] md:col-span-9">
             <MaskLines
               lines={[
                 "Two generations,",
@@ -60,7 +60,7 @@ export function Story() {
         </div>
 
         {/* Chapter one */}
-        <div className="mt-20 grid items-end gap-12 md:mt-28 md:grid-cols-12">
+        <div className="mt-20 grid grid-cols-1 items-end gap-12 md:mt-28 md:grid-cols-12">
           <Portrait
             src="/images/brand/chetan-vora.jpg"
             name="Chetan Vora"
@@ -73,7 +73,7 @@ export function Story() {
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
                 Chapter I
               </p>
-              <p className="serif mt-3 text-[clamp(4.5rem,12vw,10rem)] leading-none tracking-[-0.04em] text-ink/90">
+              <p className="serif mt-3 text-[clamp(3.6rem,9vw,7.5rem)] leading-none tracking-[-0.04em] text-ink/90">
                 1999
               </p>
             </Reveal>
@@ -102,13 +102,13 @@ export function Story() {
           alt="Several hands stacked together in a team huddle"
           sizes="100vw"
           strength={14}
-          className="h-[70vh] min-h-[420px] w-full"
+          className="h-[70svh] min-h-[420px] w-full"
         />
         <div className="absolute inset-0 bg-ink/45" />
         <div className="absolute inset-0 flex items-center">
           <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
             <Reveal>
-              <blockquote className="serif max-w-4xl text-[clamp(1.8rem,4vw,3.6rem)] leading-[1.12] tracking-[-0.02em] text-paper">
+              <blockquote className="serif max-w-4xl text-[clamp(1.55rem,3.2vw,2.9rem)] leading-[1.12] tracking-[-0.02em] text-paper">
                 &ldquo;He wanted to help them achieve financial freedom and{" "}
                 <span className="italic">retire early</span>, just as his
                 father had envisioned.&rdquo;
@@ -120,13 +120,13 @@ export function Story() {
 
       {/* Chapter two */}
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="grid items-end gap-12 md:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-12 md:grid-cols-12">
           <div className="order-2 md:order-1 md:col-span-7">
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
                 Chapter II
               </p>
-              <p className="serif mt-3 text-[clamp(3rem,7vw,6rem)] leading-[0.95] tracking-[-0.035em] text-ink/90">
+              <p className="serif mt-3 text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.035em] text-ink/90">
                 The second <span className="italic">generation</span>
               </p>
             </Reveal>
@@ -155,7 +155,7 @@ export function Story() {
       <Drift distance={160} className="pointer-events-none mt-24 select-none md:mt-36" >
         <p
           aria-hidden
-          className="serif whitespace-nowrap text-[clamp(5rem,16vw,15rem)] leading-none tracking-[-0.04em] text-ink/[0.06]"
+          className="serif whitespace-nowrap text-[clamp(4rem,13vw,12rem)] leading-none tracking-[-0.04em] text-ink/[0.06]"
         >
           Insure &amp; Invest — since 1999 — Insure &amp; Invest
         </p>

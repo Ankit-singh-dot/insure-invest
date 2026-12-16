@@ -68,7 +68,7 @@ function EnquiryForm() {
         </div>
       </fieldset>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="sr-only">Your name</span>
           <input name="name" required autoComplete="name" placeholder="Your name" className={field} />
@@ -119,13 +119,13 @@ export function Contact() {
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
 
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-        <SectionLabel index="11" tone="light">
+        <SectionLabel tone="light">
           Get in touch
         </SectionLabel>
 
-        <div className="mt-10 grid gap-16 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.92] tracking-[-0.035em]">
+            <h2 className="serif text-[clamp(2.6rem,6vw,5.5rem)] leading-[0.92] tracking-[-0.035em]">
               <MaskLines
                 lines={[
                   "Let’s talk",
@@ -136,7 +136,7 @@ export function Contact() {
               />
             </h2>
 
-            <div className="mt-14 grid gap-px overflow-hidden rounded-[8px] border border-paper/15 bg-paper/15 sm:grid-cols-2">
+            <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[8px] border border-paper/15 bg-paper/15 sm:grid-cols-2">
               {contacts.map((c) => (
                 <Reveal key={c.name} className="bg-ink p-6">
                   <p className="serif text-2xl tracking-tight">{c.name}</p>

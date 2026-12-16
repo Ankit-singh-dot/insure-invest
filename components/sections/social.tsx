@@ -14,7 +14,7 @@ const instaTiles = [
   { src: "/images/web/advisors.jpg", alt: "Advisors reviewing papers together" },
   { src: "/images/web/wealth-bars.jpg", alt: "Bars made of currency rising over time" },
   { src: "/images/web/notes-hand.jpg", alt: "A hand holding fanned rupee notes" },
-  { src: "/images/web/street.jpg", alt: "An elderly man walking down a busy street" },
+  { src: "/images/web/business-paper.jpg", alt: "Someone reading the business pages of a newspaper" },
   { src: "/images/web/gold-coins.jpg", alt: "A close-up of rupee coins" },
 ];
 
@@ -27,10 +27,10 @@ export function Social() {
       className="relative overflow-hidden border-t border-rule bg-paper py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <SectionLabel index="10">Follow along</SectionLabel>
-            <h2 className="serif mt-8 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1] tracking-[-0.03em]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <SectionLabel>Follow along</SectionLabel>
+            <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
               <MaskLines
                 lines={[
                   "Learn with us,",
@@ -41,7 +41,7 @@ export function Social() {
               />
             </h2>
           </div>
-          <Reveal className="md:col-span-4 md:col-start-9">
+          <Reveal className="max-w-xl lg:col-span-4 lg:col-start-9">
             <p className="text-[16px] leading-relaxed text-muted">
               Education is half of what we do. We share explainers, market
               updates and workshop invites across our channels, free for
@@ -50,7 +50,7 @@ export function Social() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-12">
+        <div className="mt-14 grid grid-cols-1 gap-4 lg:mt-20 lg:grid-cols-12">
           {/* YouTube feature */}
           <Reveal className="lg:col-span-7">
             <a
@@ -72,7 +72,7 @@ export function Social() {
                   <YoutubeIcon className="size-4 text-[#ff3d3d]" />
                   YouTube
                 </span>
-                <span className="font-mono text-[11px] tracking-[0.12em] text-paper/60">
+                <span className="truncate font-mono text-[11px] tracking-[0.12em] text-paper/60">
                   @insureinvest4461
                 </span>
               </div>
@@ -82,7 +82,7 @@ export function Social() {
               </span>
 
               <div className="relative">
-                <p className="serif text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.05] tracking-[-0.02em]">
+                <p className="serif text-[clamp(1.6rem,2.8vw,2.5rem)] leading-[1.05] tracking-[-0.02em]">
                   Money, explained in{" "}
                   <span className="italic text-navy-soft">plain language.</span>
                 </p>
@@ -97,8 +97,8 @@ export function Social() {
           {/* Instagram profile card */}
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="flex h-full flex-col rounded-[8px] border border-rule bg-card p-5 md:p-7">
-              <div className="flex items-center gap-3">
-                <span className="relative inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[conic-gradient(from_200deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34)] p-[2px]">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span className="relative inline-flex size-11 sm:size-12 shrink-0 items-center justify-center rounded-full bg-[conic-gradient(from_200deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34)] p-[2px]">
                   <span className="flex size-full items-center justify-center rounded-full bg-card">
                     <Image src="/images/brand/shield.png" alt="" width={22} height={24} className="h-6 w-auto" />
                   </span>
@@ -110,7 +110,7 @@ export function Social() {
                 <a
                   href={links.instagram}
                   {...external}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-medium text-paper transition-colors hover:bg-navy"
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3 text-[13px] sm:px-4 font-medium text-paper transition-colors hover:bg-navy"
                 >
                   <InstagramIcon className="size-4" />
                   Follow
@@ -120,7 +120,7 @@ export function Social() {
               <ul className="mt-5 grid flex-1 grid-cols-3 gap-1.5">
                 {instaTiles.map((t, i) => (
                   <li key={t.src} className="relative aspect-square overflow-hidden rounded-[3px] bg-paper-2">
-                    <a href={links.instagram} {...external} className="group block size-full" aria-label={`See more on Instagram (${t.alt})`}>
+                    <a href={links.instagram} {...external} className="group relative block size-full" aria-label={`See more on Instagram (${t.alt})`}>
                       <Image
                         src={t.src}
                         alt=""
@@ -160,7 +160,7 @@ export function Social() {
                 </div>
                 <div className="mt-8">
                   <p className="serif text-xl tracking-tight sm:text-2xl">{s.label}</p>
-                  <p className="mt-1 break-all font-mono text-[11px] tracking-[0.08em] text-muted transition-colors duration-500 group-hover:text-paper/60">
+                  <p className="mt-1 break-all font-mono text-[10.5px] tracking-normal sm:text-[11px] sm:tracking-[0.08em] text-muted transition-colors duration-500 group-hover:text-paper/60">
                     {s.handle}
                   </p>
                   <p className="mt-3 hidden text-[14px] leading-relaxed text-muted sm:block transition-colors duration-500 group-hover:text-paper/70">

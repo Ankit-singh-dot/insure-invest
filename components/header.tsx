@@ -81,7 +81,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className={buttonClass("primary", "sm", "hidden sm:inline-flex")}
+              className={buttonClass("primary", "sm", "hidden md:inline-flex")}
             >
               Free portfolio review
             </a>
@@ -111,20 +111,18 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="border-b border-rule bg-paper px-5 pb-8 pt-4 lg:hidden"
+            data-lenis-prevent
+            className="max-h-[calc(100svh-72px)] overflow-y-auto overscroll-contain border-b border-rule bg-paper px-5 pb-8 pt-4 lg:hidden"
           >
             <ul className="divide-y divide-rule border-y border-rule">
-              {nav.map((item, i) => (
+              {nav.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className="flex items-baseline justify-between py-4"
                   >
-                    <span className="serif text-3xl">{item.label}</span>
-                    <span className="font-mono text-xs text-muted">
-                      0{i + 1}
-                    </span>
+                    <span className="serif text-[clamp(1.5rem,7vw,1.875rem)]">{item.label}</span>
                   </a>
                 </li>
               ))}

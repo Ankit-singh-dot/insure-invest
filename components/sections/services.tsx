@@ -15,11 +15,11 @@ import { ButtonLink } from "@/components/ui/button";
 export function Services() {
   return (
     <section id="services" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-      <div className="grid gap-14 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <SectionLabel index="05">Services we provide</SectionLabel>
-            <h2 className="serif mt-8 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1] tracking-[-0.03em]">
+            <SectionLabel>Services we provide</SectionLabel>
+            <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
               <MaskLines
                 lines={[
                   "A wide range of",
@@ -31,8 +31,8 @@ export function Services() {
               />
             </h2>
             <ParallaxImage
-              src="/images/brand/analysis-laptop.jpg"
-              alt="A person reviewing printed charts beside a laptop"
+              src="/images/web/market-screen.jpg"
+              alt="A market chart on a monitor"
               sizes="(min-width: 1024px) 38vw, 100vw"
               strength={8}
               className="mt-12 aspect-[16/11] rounded-[4px] bg-paper-2"
@@ -48,12 +48,9 @@ export function Services() {
               delay={(i % 4) * 0.05}
               className="group border-b border-rule"
             >
-              <div className="grid grid-cols-[3rem_1fr_auto] items-start gap-4 py-7 transition-[padding] duration-500 ease-out-soft group-hover:pl-3 md:grid-cols-[4rem_1fr_auto] md:py-9">
-                <span className="pt-2 font-mono text-[11px] tracking-[0.16em] text-muted">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+              <div className="grid grid-cols-[1fr_auto] items-start gap-4 py-7 transition-[padding] duration-500 ease-out-soft group-hover:pl-3 md:py-9">
                 <div>
-                  <h3 className="serif text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight tracking-tight transition-colors duration-500 group-hover:text-navy">
+                  <h3 className="serif text-[clamp(1.35rem,2.1vw,1.8rem)] leading-tight tracking-tight transition-colors duration-500 group-hover:text-navy">
                     {s.title}
                   </h3>
                   <p className="mt-2 text-[15px] text-muted">{s.body}</p>
@@ -80,8 +77,8 @@ export function Offers() {
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <SectionLabel index="06">Offers for clients</SectionLabel>
-            <h2 className="serif mt-8 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1] tracking-[-0.03em]">
+            <SectionLabel>Offers for clients</SectionLabel>
+            <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
               <MaskLines
                 lines={[
                   "More than advice.",
@@ -94,25 +91,25 @@ export function Offers() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-12">
+        <div className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-12">
           <Reveal className="group relative flex overflow-hidden rounded-[6px] bg-ink text-paper lg:col-span-5 lg:row-span-2">
             {/* The photo is a background layer; the copy sets the card height,
                 so nothing is ever cropped on narrow screens. */}
             <div className="absolute inset-0">
               <Image
-                src="/images/brand/signing.jpg"
-                alt="Two people reviewing a document across a desk"
+                src="/images/web/signing-contract.jpg"
+                alt="A hand signing an agreement with a fountain pen"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="photo object-cover object-top opacity-60 transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.04]"
+                className="photo object-cover opacity-85 transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
             </div>
             <div className="relative flex min-h-[480px] w-full flex-col justify-end p-6 pt-40 sm:min-h-[420px] md:p-10 lg:min-h-[560px]">
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
-                01 · Start here
+                Start here
               </span>
-              <h3 className="serif mt-4 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1] tracking-[-0.02em]">
+              <h3 className="serif mt-4 text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1] tracking-[-0.02em]">
                 {featured}
               </h3>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper/70">
@@ -125,7 +122,7 @@ export function Offers() {
             </div>
           </Reveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
           {rest.map((o, i) => {
             const Icon = offerIcons[i];
             return (
@@ -138,14 +135,11 @@ export function Offers() {
                 ].join(" ")}
               >
                 <div className="flex items-start justify-between">
-                  <span className="inline-flex size-11 items-center justify-center rounded-full border border-rule text-navy transition-colors duration-500 group-hover:bg-navy group-hover:text-paper">
+                  <span className="inline-flex size-11 items-center justify-center rounded-full bg-navy-soft text-navy transition-colors duration-500 group-hover:bg-navy group-hover:text-paper">
                     <Icon className="size-[18px]" strokeWidth={1.6} aria-hidden />
                   </span>
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-muted">
-                    0{i + 2}
-                  </span>
                 </div>
-                <h3 className="serif mt-8 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight tracking-tight">
+                <h3 className="serif mt-8 text-[clamp(1.35rem,2vw,1.75rem)] leading-tight tracking-tight">
                   {o}
                 </h3>
               </Reveal>

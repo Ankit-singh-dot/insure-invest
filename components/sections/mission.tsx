@@ -1,19 +1,19 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { awards, links, mission, team } from "@/lib/content";
-import { CountUp, MaskLines, ParallaxImage, Reveal } from "@/components/motion";
+import { CountUp, MaskLines, ParallaxImage, Reveal, usePrefersReducedMotion } from "@/components/motion";
 import { SectionLabel } from "@/components/ui/section-label";
 
 export function Mission() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   return (
     <section id="mission" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-      <div className="grid gap-14 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <SectionLabel index="07">Our mission</SectionLabel>
-          <h2 className="serif mt-8 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1] tracking-[-0.03em]">
+          <SectionLabel>Our mission</SectionLabel>
+          <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
             <MaskLines
               lines={[
                 "No one should face",
@@ -30,7 +30,7 @@ export function Mission() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                   Families served today
                 </p>
-                <p className="serif mt-3 text-4xl tracking-tight sm:text-5xl md:text-6xl">
+                <p className="serif mt-3 text-4xl tracking-tight sm:text-[2.75rem] md:text-5xl">
                   <CountUp value={350} />
                   <span className="text-navy">+</span>
                 </p>
@@ -39,7 +39,7 @@ export function Mission() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                   Goal by 2027
                 </p>
-                <p className="serif mt-3 text-4xl tracking-tight text-ink/40 sm:text-5xl md:text-6xl">
+                <p className="serif mt-3 text-4xl tracking-tight text-ink/40 sm:text-[2.75rem] md:text-5xl">
                   1,000+
                 </p>
               </div>
@@ -63,8 +63,8 @@ export function Mission() {
 
         <div className="lg:col-span-5 lg:col-start-8">
           <ParallaxImage
-            src="/images/brand/planning-table.jpg"
-            alt="People working through financial charts and documents at a table"
+            src="/images/web/conversation.jpg"
+            alt="Four women talking over coffee at a cafe table"
             sizes="(min-width: 1024px) 36vw, 100vw"
             strength={8}
             className="aspect-[16/10] rounded-[4px] bg-paper-2"
@@ -92,10 +92,10 @@ export function Recognition() {
   return (
     <section id="recognition" className="border-t border-rule bg-paper-2 py-24 md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="grid gap-10 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <SectionLabel index="08">Rewards &amp; recognition</SectionLabel>
-            <h2 className="serif mt-8 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1] tracking-[-0.03em]">
+            <SectionLabel>Rewards &amp; recognition</SectionLabel>
+            <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
               <MaskLines
                 lines={[
                   "Two decades",
@@ -115,7 +115,7 @@ export function Recognition() {
                 ["3", "Countries"],
               ].map(([n, l]) => (
                 <div key={l} className="px-4 py-6 first:pl-0">
-                  <p className="serif text-4xl tracking-tight md:text-5xl">{n}</p>
+                  <p className="serif text-3xl tracking-tight md:text-4xl">{n}</p>
                   <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
                     {l}
                   </p>
@@ -150,7 +150,7 @@ export function Recognition() {
                 role="row"
                 className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-1 border-b border-rule py-6 transition-colors duration-500 hover:bg-paper/60 md:grid-cols-12 md:items-baseline md:gap-4"
               >
-                <span role="cell" className="serif row-span-2 text-2xl tracking-tight text-ink/50 transition-colors duration-500 group-hover:text-brass md:col-span-2 md:row-span-1 md:text-3xl">
+                <span role="cell" className="serif row-span-2 text-2xl tracking-tight text-ink/50 transition-colors duration-500 group-hover:text-brass md:col-span-2 md:row-span-1 md:text-[1.7rem]">
                   {a.year}
                 </span>
                 <span role="cell" className="serif text-xl tracking-tight md:col-span-4 md:text-2xl">
@@ -175,19 +175,19 @@ export function Recognition() {
 export function Team() {
   return (
     <section id="team" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-      <div className="grid gap-14 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <ParallaxImage
-            src="/images/brand/team-hands.jpg"
-            alt="Colleagues joining hands"
+            src="/images/web/team-office.jpg"
+            alt="A team working together around a long table in a bright office"
             sizes="(min-width: 1024px) 38vw, 100vw"
             strength={10}
-            className="aspect-[4/5] rounded-[4px] bg-paper-2"
+            className="aspect-[4/5] rounded-[4px] bg-paper-2 sm:aspect-[16/10] lg:aspect-[4/5]"
           />
         </div>
         <div className="flex flex-col lg:col-span-6 lg:col-start-7">
-          <SectionLabel index="09">The team</SectionLabel>
-          <h2 className="serif mt-8 text-[clamp(2.4rem,5vw,4.5rem)] leading-[1] tracking-[-0.03em]">
+          <SectionLabel>The team</SectionLabel>
+          <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
             <MaskLines
               lines={[
                 "The people behind",
@@ -197,17 +197,14 @@ export function Team() {
               ]}
             />
           </h2>
-          <ul className="mt-auto grid gap-px overflow-hidden rounded-[6px] border border-rule bg-rule pt-0 sm:grid-cols-2 lg:mt-16 max-lg:mt-12">
+          <ul className="mt-auto grid grid-cols-1 gap-px overflow-hidden rounded-[6px] border border-rule bg-rule pt-0 sm:grid-cols-2 lg:mt-16 max-lg:mt-12">
             {team.map((t, i) => (
               <Reveal
                 as="li"
                 key={t.role}
                 delay={i * 0.06}
-                className="flex min-h-[200px] flex-col justify-between bg-card p-7"
+                className="flex flex-col bg-card p-7"
               >
-                <span className="font-mono text-[11px] tracking-[0.16em] text-muted">
-                  0{i + 1}
-                </span>
                 <div>
                   <h3 className="serif text-2xl leading-tight tracking-tight">{t.role}</h3>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{t.body}</p>

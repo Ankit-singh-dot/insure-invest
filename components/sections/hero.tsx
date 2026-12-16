@@ -18,7 +18,7 @@ function SealBadge() {
           <textPath href="#seal-circle">{text}</textPath>
         </text>
       </svg>
-      <span className="absolute inset-[30%] flex items-center justify-center rounded-full bg-ink">
+      <span className="absolute inset-[30%] flex items-center justify-center rounded-full bg-navy">
         <Image src="/images/brand/shield.png" alt="" width={28} height={30} className="h-[55%] w-auto brightness-0 invert" />
       </span>
     </div>
@@ -35,7 +35,7 @@ export function Hero() {
           <span>Two generations</span>
         </div>
 
-        <h1 className="serif mt-10 text-[clamp(2.6rem,14vw,11rem)] font-normal leading-[0.9] tracking-[-0.035em] md:mt-14">
+        <h1 className="serif mt-10 short:mt-8 text-[clamp(2.5rem,min(12.5vw,15svh),8.5rem)] font-normal leading-[0.9] tracking-[-0.035em] md:mt-14">
           <MaskLines
             immediate
             delay={0.1}
@@ -48,8 +48,8 @@ export function Hero() {
           />
         </h1>
 
-        <div className="mt-10 grid gap-10 pb-12 md:mt-14 md:grid-cols-12 md:pb-16">
-          <Reveal delay={0.5} className="md:col-span-5 md:col-start-1">
+        <div className="mt-10 grid grid-cols-1 gap-8 pb-12 md:mt-14 md:pb-16 short:mt-8 short:pb-10 lg:grid-cols-12 lg:gap-10">
+          <Reveal delay={0.5} className="lg:col-span-5 lg:col-start-1">
             <p className="max-w-md text-[17px] leading-relaxed text-ink/75">
               At Insure and Invest, we help people achieve their dreams and gain
               financial freedom, by making insurance and investment decisions
@@ -58,7 +58,7 @@ export function Hero() {
           </Reveal>
           <Reveal
             delay={0.6}
-            className="flex flex-wrap items-end gap-3 md:col-span-6 md:col-start-7 md:justify-end"
+            className="flex flex-wrap items-end gap-3 lg:col-span-6 lg:col-start-7 lg:justify-end"
           >
             <ButtonLink href="#contact" size="lg" arrow className="max-sm:w-full">
               Book a free portfolio review
@@ -74,8 +74,8 @@ export function Hero() {
         <figure className="relative">
           <SealBadge />
           <ParallaxImage
-            src="/images/brand/coin-stacks.jpg"
-            alt="Stacks of coins rising in height from left to right"
+            src="/images/web/hero-notes-coins.jpg"
+            alt="Rolled rupee notes standing behind stacks of coins"
             sizes="(min-width: 1400px) 1320px, 100vw"
             preload
             fetchPriority="high"

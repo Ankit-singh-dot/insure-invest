@@ -24,7 +24,6 @@ export const metadata: Metadata = {
   title: "Insure & Invest | Better Life. Better Returns.",
   description:
     "Since 1999, Insure and Invest has helped families make insurance and investment decisions that are simple, transparent and stress-free. Over 350 families and ₹30 Cr+ in assets under management.",
-  icons: { icon: "/images/brand/shield.png" },
 };
 
 export const viewport: Viewport = {

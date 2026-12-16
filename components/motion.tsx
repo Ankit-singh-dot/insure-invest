@@ -5,15 +5,35 @@ import {
   animate,
   motion,
   useInView,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mql = window.matchMedia(REDUCE_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+
+/**
+ * Whether the visitor asked for reduced motion. Unlike motion's own hook this
+ * is `false` during server rendering *and* hydration, then updates, so the
+ * first client render always matches the server HTML.
+ */
+export function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCE_QUERY).matches,
+    () => false,
+  );
+}
 
 /** Fades and lifts content into place once, as it enters the viewport. */
 export function Reveal({
@@ -29,7 +49,7 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "span" | "p" | "h2";
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const Comp = motion[as];
   return (
     <Comp
@@ -58,7 +78,7 @@ export function MaskLines({
   delay?: number;
   immediate?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const show = immediate || inView;
@@ -104,15 +124,19 @@ export function ParallaxImage({
   zoom?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
+  // The layer is `strength`% taller on each side than the frame, but its own
+  // translate percentages are relative to that taller layer, so scale the
+  // travel down to keep the photo's edges from ever showing.
+  const travel = (strength / (100 + 2 * strength)) * 100;
   const y = useTransform(
     scrollYProgress,
     [0, 1],
-    [`-${strength}%`, `${strength}%`],
+    [`-${travel}%`, `${travel}%`],
   );
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.18, 1.08, 1.02]);
 
@@ -150,13 +174,13 @@ export function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(reduce ? value : 0);
+  const reduce = usePrefersReducedMotion();
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (!inView) return;
     const controls = animate(0, value, {
-      duration: 2.2,
+      duration: reduce ? 0 : 2.2,
       ease: EASE,
       onUpdate: (v) => setDisplay(v),
     });
@@ -213,7 +237,7 @@ function Word({
   range: [number, number];
   italic: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const opacity = useTransform(progress, range, [0.16, 1]);
   return (
     <motion.span
@@ -236,7 +260,7 @@ export function Drift({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],

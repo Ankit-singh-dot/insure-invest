@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { values } from "@/lib/content";
 import { MaskLines, ParallaxImage, Reveal } from "@/components/motion";
 import { SectionLabel } from "@/components/ui/section-label";
@@ -6,30 +7,30 @@ export function Values() {
   return (
     <section
       id="values"
-      className="relative bg-navy py-24 text-paper md:py-36"
+      className="relative bg-gradient-to-br from-[#005099] via-[#044583] to-[#043871] py-16 text-white md:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionLabel tone="light">
           Values &amp; philosophy
         </SectionLabel>
 
-        <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h2 className="serif text-[clamp(2.1rem,4.4vw,4.1rem)] leading-[1] tracking-[-0.03em]">
+            <h2 className="serif text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.02] tracking-[-0.03em] text-white">
               <MaskLines
                 lines={[
                   "Have you seen",
                   <span key="k1">
-                    <span className="italic">Hera Pheri</span>?
+                    <span className="italic text-navy-soft">Hera Pheri</span>?
                   </span>,
-                  <span key="c" className="text-paper/60">
+                  <span key="c" className="text-white/70">
                     Classic, right?
                   </span>,
                 ]}
               />
             </h2>
 
-            <div className="mt-12 grid grid-cols-1 gap-8 text-[16px] leading-relaxed text-paper/80 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-6 text-[16px] leading-relaxed text-white/85 sm:grid-cols-2">
               <Reveal>
                 <p>
                   Do you know what made it such a classic? It wasn&apos;t just
@@ -44,7 +45,7 @@ export function Values() {
                   Think about it: a life where every step you take leads to a
                   brighter and more secure future.
                 </p>
-                <p className="mt-5 text-paper">
+                <p className="mt-4 font-medium text-white">
                   That&apos;s the vision that drives everyone here at Insure and
                   Invest.
                 </p>
@@ -52,29 +53,39 @@ export function Values() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9">
+          <div className="lg:col-span-5">
             <ParallaxImage
-              src="/images/web/growth-glass.jpg"
-              alt="Glass columns of rising height, each topped with gold"
-              sizes="(min-width: 1024px) 30vw, 100vw"
+              src="/images/lively/values-joyful-friends.jpg"
+              alt="Three joyful Indian friends laughing together over iced coffee and chai outdoors"
+              sizes="(min-width: 1024px) 38vw, 100vw"
               strength={10}
-              className="aspect-[3/4] rounded-[4px] bg-ink/20 sm:aspect-[16/10] lg:aspect-[3/4]"
+              className="aspect-[4/3] rounded-[8px] bg-[#043871] sm:aspect-[16/11] lg:aspect-[4/4]"
             />
           </div>
         </div>
 
-        <ol className="mt-24 grid grid-cols-1 border-t border-paper/20 sm:grid-cols-2 lg:grid-cols-4 md:mt-32">
+        {/* Clean photo-topped value grid */}
+        <ol className="mt-16 grid grid-cols-1 gap-6 border-t border-white/20 pt-10 sm:grid-cols-2 lg:grid-cols-4 md:mt-20">
           {values.map((v, i) => (
             <Reveal
               as="li"
               key={v.title}
               delay={i * 0.08}
-              className="group relative border-b border-paper/20 py-10 pr-6 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:pl-6 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
+              className="group flex flex-col"
             >
-              <h3 className="serif text-[1.7rem] tracking-tight transition-colors duration-500 group-hover:text-paper">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#043871]">
+                <Image
+                  src={v.image}
+                  alt={v.alt}
+                  fill
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 95vw"
+                  className="photo photo-warm object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                />
+              </div>
+              <h3 className="serif mt-5 text-[1.65rem] tracking-tight text-white">
                 {v.title}
               </h3>
-              <p className="mt-4 text-[14.5px] leading-relaxed text-paper/75">
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/80">
                 {v.body}
               </p>
             </Reveal>

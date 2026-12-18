@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
@@ -6,12 +7,12 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-ink text-paper hover:bg-navy border border-ink hover:border-navy",
+    "bg-navy text-white hover:bg-blue-bright border border-navy hover:border-blue-bright",
   outline:
-    "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper",
-  ghost: "text-ink hover:bg-ink/5",
+    "border border-navy/25 text-ink hover:border-navy hover:bg-navy hover:text-white",
+  ghost: "text-ink hover:bg-navy/5",
   light:
-    "bg-paper text-ink border border-paper hover:bg-transparent hover:text-paper",
+    "bg-white text-navy border border-white hover:bg-transparent hover:text-white",
 };
 
 const sizes: Record<Size, string> = {
@@ -36,13 +37,15 @@ export function buttonClass(
   );
 }
 
-type ButtonLinkProps = React.ComponentPropsWithoutRef<"a"> & {
+type ButtonLinkProps = Omit<React.ComponentPropsWithoutRef<typeof Link>, "href"> & {
+  href: string;
   variant?: Variant;
   size?: Size;
   arrow?: boolean;
 };
 
 export function ButtonLink({
+  href,
   variant,
   size,
   arrow = false,
@@ -51,7 +54,7 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   return (
-    <a className={buttonClass(variant, size, className)} {...props}>
+    <Link href={href} className={buttonClass(variant, size, className)} {...props}>
       {children}
       {arrow && (
         <ArrowUpRight
@@ -59,6 +62,6 @@ export function ButtonLink({
           className="size-4 transition-transform duration-300 ease-out-soft group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
         />
       )}
-    </a>
+    </Link>
   );
 }

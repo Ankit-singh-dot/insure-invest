@@ -3,21 +3,23 @@
 
 /*
  * Insure & Invest design tokens
- * Warm paper, deep ink, the brand navy from the logo shield,
- * and a muted brass reserved for recognition.
+ * Crisp white, soft ice-blue, vibrant cobalt/royal blue from the logo shield,
+ * deep slate-blue ink, and shield-arrow green.
  */
 :root {
-  --paper: #f5f2eb;
-  --paper-2: #ece7dc;
-  --card: #fbfaf6;
-  --ink: #0b1a2c;
-  --ink-2: #13263d;
-  --navy: #034a8b;
-  --navy-soft: #dbe4ee;
-  --muted: #5d6573;
-  --rule: rgb(11 26 44 / 0.12);
-  --brass: #9c7a43;
+  --paper: #ffffff;
+  --paper-2: #edf4fc;
+  --card: #f7faff;
+  --ink: #12345a;
+  --ink-2: #1a4778;
+  --navy: #005099;
+  --blue-bright: #0e6cc4;
+  --navy-soft: #d7e7f8;
+  --muted: #4f6886;
+  --rule: rgb(0 80 153 / 0.13);
+  --brass: #b58438;
   --leaf: #17ab53;
+  --amber-soft: #f6ead2;
 }
 
 /* Laptop screens that are wide but not tall (e.g. 1280x720, 1366x768) */
@@ -30,11 +32,13 @@
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-navy: var(--navy);
+  --color-blue-bright: var(--blue-bright);
   --color-navy-soft: var(--navy-soft);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-brass: var(--brass);
   --color-leaf: var(--leaf);
+  --color-amber-soft: var(--amber-soft);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -59,27 +63,18 @@ body {
 
 ::selection {
   background: var(--navy);
-  color: var(--paper);
+  color: #ffffff;
 }
 
-/* Subtle paper grain, kept well below perception threshold of "texture" */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Natural-colour photography, lightly muted to sit on the paper tones */
+/* Lively, full-colour photography */
 .photo {
-  filter: saturate(0.8) contrast(1.02);
-  transition: filter 900ms var(--ease-out-soft);
+  filter: saturate(1.06) contrast(1.02);
+  transition:
+    filter 700ms var(--ease-out-soft),
+    transform 1000ms var(--ease-out-soft);
 }
 .group:hover .photo-warm {
-  filter: saturate(1) contrast(1.02);
+  filter: saturate(1.14) contrast(1.04);
 }
 
 .serif {
@@ -111,8 +106,45 @@ body {
   animation: marquee 48s linear infinite;
 }
 
+@keyframes marquee-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marquee-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.testimonial-track-up {
+  animation: marquee-up var(--duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.testimonial-track-down {
+  animation: marquee-down var(--duration, 38s) linear infinite;
+  will-change: transform;
+}
+
+.testimonial-col:hover .testimonial-track-up,
+.testimonial-col:hover .testimonial-track-down,
+.testimonial-col:focus-within .testimonial-track-up,
+.testimonial-col:focus-within .testimonial-track-down {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .testimonial-track-up,
+  .testimonial-track-down {
     animation: none;
   }
   .photo {

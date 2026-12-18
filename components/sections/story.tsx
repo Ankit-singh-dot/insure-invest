@@ -8,18 +8,25 @@ function Portrait({
   name,
   role,
   sizes,
+  darkBackdrop = false,
   className,
 }: {
   src: string;
   name: string;
   role: string;
   sizes: string;
+  darkBackdrop?: boolean;
   className?: string;
 }) {
   return (
     <Reveal className={cn("group", className)}>
       <figure>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-paper">
+        <div
+          className={cn(
+            "relative aspect-[4/5] overflow-hidden rounded-[6px]",
+            darkBackdrop ? "bg-[#043871]" : "bg-paper",
+          )}
+        >
           <Image
             src={src}
             alt={`Portrait of ${name}`}
@@ -29,7 +36,7 @@ function Portrait({
           />
         </div>
         <figcaption className="mt-4 flex flex-col gap-1.5 border-t border-rule pt-4">
-          <span className="serif text-2xl tracking-tight">{name}</span>
+          <span className="serif text-2xl tracking-tight text-ink">{name}</span>
           <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
             {role}
           </span>
@@ -41,13 +48,13 @@ function Portrait({
 
 export function Story() {
   return (
-    <section id="story" className="relative overflow-hidden bg-paper-2 py-24 md:py-36">
+    <section id="story" className="relative overflow-hidden bg-paper-2 py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-3">
             <SectionLabel>Our story</SectionLabel>
           </div>
-          <h2 className="serif text-[clamp(2.3rem,5vw,4.75rem)] leading-[0.98] tracking-[-0.03em] md:col-span-9">
+          <h2 className="serif text-[clamp(2.3rem,5vw,4.5rem)] leading-[0.98] tracking-[-0.03em] text-ink md:col-span-9">
             <MaskLines
               lines={[
                 "Two generations,",
@@ -60,24 +67,24 @@ export function Story() {
         </div>
 
         {/* Chapter one */}
-        <div className="mt-20 grid grid-cols-1 items-end gap-12 md:mt-28 md:grid-cols-12">
+        <div className="mt-14 grid grid-cols-1 items-end gap-10 md:mt-20 lg:grid-cols-12">
           <Portrait
             src="/images/brand/chetan-vora.jpg"
             name="Chetan Vora"
             role="Founder & CEO"
-            sizes="(min-width: 768px) 300px, 80vw"
-            className="max-w-[300px] md:col-span-4 md:col-start-1"
+            sizes="(min-width: 1024px) 300px, 80vw"
+            className="max-w-[300px] lg:col-span-4"
           />
-          <div className="md:col-span-7 md:col-start-6">
+          <div className="lg:col-span-5">
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
                 Chapter I
               </p>
-              <p className="serif mt-3 text-[clamp(3.6rem,9vw,7.5rem)] leading-none tracking-[-0.04em] text-ink/90">
+              <p className="serif mt-2 text-[clamp(3.2rem,7vw,6rem)] leading-none tracking-[-0.04em] text-ink">
                 1999
               </p>
             </Reveal>
-            <Reveal delay={0.1} className="mt-8 max-w-xl space-y-5 text-[16.5px] leading-relaxed text-ink/75">
+            <Reveal delay={0.1} className="mt-6 space-y-4 text-[16px] leading-relaxed text-ink/80">
               <p>
                 Coming from a sales background, Mr. Chetan Vora had a strong
                 desire to achieve financial freedom. That aspiration inspired him
@@ -92,25 +99,38 @@ export function Story() {
               </p>
             </Reveal>
           </div>
+          <Reveal delay={0.15} className="hidden lg:col-span-3 lg:block">
+            <div className="group overflow-hidden rounded-[6px] bg-paper">
+              <div className="relative aspect-[3/4] overflow-hidden">
+                <Image
+                  src="/images/lively/journey-save.jpg"
+                  alt="Warm sunlit desk with savings notebook, rupee notes and chai"
+                  fill
+                  sizes="22vw"
+                  className="photo photo-warm object-cover group-hover:scale-105"
+                />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
 
-      {/* Interlude */}
-      <div className="relative my-24 md:my-36">
+      {/* Warm full-colour interlude */}
+      <div className="relative my-16 md:my-24">
         <ParallaxImage
-          src="/images/brand/hands-together.jpg"
-          alt="Several hands stacked together in a team huddle"
+          src="/images/krakenimages-Y5bvRlcCx8k-unsplash.jpg"
+          alt="Team members stacking hands together in bright sunlight"
           sizes="100vw"
           strength={14}
-          className="h-[70svh] min-h-[420px] w-full"
+          className="h-[54svh] min-h-[360px] w-full"
         />
-        <div className="absolute inset-0 bg-ink/45" />
+        <div className="absolute inset-0 bg-[#043871]/55" />
         <div className="absolute inset-0 flex items-center">
           <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
             <Reveal>
-              <blockquote className="serif max-w-4xl text-[clamp(1.55rem,3.2vw,2.9rem)] leading-[1.12] tracking-[-0.02em] text-paper">
+              <blockquote className="serif max-w-4xl text-[clamp(1.55rem,3.2vw,2.8rem)] leading-[1.14] tracking-[-0.02em] text-white">
                 &ldquo;He wanted to help them achieve financial freedom and{" "}
-                <span className="italic">retire early</span>, just as his
+                <span className="italic text-navy-soft">retire early</span>, just as his
                 father had envisioned.&rdquo;
               </blockquote>
             </Reveal>
@@ -120,17 +140,31 @@ export function Story() {
 
       {/* Chapter two */}
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="grid grid-cols-1 items-end gap-12 md:grid-cols-12">
-          <div className="order-2 md:order-1 md:col-span-7">
+        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+          <Reveal delay={0.15} className="order-3 hidden lg:order-1 lg:col-span-3 lg:block">
+            <div className="group overflow-hidden rounded-[6px] bg-paper">
+              <div className="relative aspect-[3/4] overflow-hidden">
+                <Image
+                  src="/images/lively/team-collaboration.jpg"
+                  alt="Smiling advisory team working together around a sunlit table"
+                  fill
+                  sizes="22vw"
+                  className="photo photo-warm object-cover group-hover:scale-105"
+                />
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="order-2 lg:col-span-5">
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
                 Chapter II
               </p>
-              <p className="serif mt-3 text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.035em] text-ink/90">
-                The second <span className="italic">generation</span>
+              <p className="serif mt-2 text-[clamp(2.3rem,5vw,4.3rem)] leading-[0.96] tracking-[-0.035em] text-ink">
+                The second <span className="italic text-navy">generation</span>
               </p>
             </Reveal>
-            <Reveal delay={0.1} className="mt-8 max-w-xl space-y-5 text-[16.5px] leading-relaxed text-ink/75">
+            <Reveal delay={0.1} className="mt-6 space-y-4 text-[16px] leading-relaxed text-ink/80">
               <p>
                 The same mission inspired Mr. Dhairya Vora to leave a stable job
                 of eight years and join his father on the journey.
@@ -142,20 +176,22 @@ export function Story() {
               </p>
             </Reveal>
           </div>
+
           <Portrait
             src="/images/brand/dhairya-vora.jpg"
             name="Dhairya Vora"
             role="Co-Founder & Business Head"
-            sizes="(min-width: 768px) 340px, 80vw"
-            className="order-1 max-w-[340px] md:order-2 md:col-span-4 md:col-start-9 md:justify-self-end"
+            darkBackdrop
+            sizes="(min-width: 1024px) 340px, 80vw"
+            className="order-1 max-w-[340px] lg:order-3 lg:col-span-4 lg:justify-self-end"
           />
         </div>
       </div>
 
-      <Drift distance={160} className="pointer-events-none mt-24 select-none md:mt-36" >
+      <Drift distance={160} className="pointer-events-none mt-16 select-none md:mt-20">
         <p
           aria-hidden
-          className="serif whitespace-nowrap text-[clamp(4rem,13vw,12rem)] leading-none tracking-[-0.04em] text-ink/[0.06]"
+          className="serif whitespace-nowrap text-[clamp(3.6rem,11vw,10rem)] leading-none tracking-[-0.04em] text-navy/[0.07]"
         >
           Insure &amp; Invest — since 1999 — Insure &amp; Invest
         </p>

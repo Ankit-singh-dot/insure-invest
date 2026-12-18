@@ -1,35 +1,24 @@
-import { Header } from "@/components/header";
 import { Hero } from "@/components/sections/hero";
 import { About, Marquee } from "@/components/sections/about";
-import { Story } from "@/components/sections/story";
-import { Values } from "@/components/sections/values";
-import { Offers, Services } from "@/components/sections/services";
-import { Mission, Recognition, Team } from "@/components/sections/mission";
-import { Contact } from "@/components/sections/contact";
+import { HomeOfferings } from "@/components/sections/services";
+import { SipCalculator } from "@/components/sections/sip-calculator";
 import { Journey } from "@/components/sections/journey";
 import { Social } from "@/components/sections/social";
-import { ContactDock } from "@/components/contact-dock";
+import { Testimonials } from "@/components/sections/testimonials";
+import { ContactBanner } from "@/components/sections/contact";
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Story />
-        <Values />
-        <Journey />
-        <Services />
-        <Offers />
-        <Mission />
-        <Recognition />
-        <Team />
-        <Social />
-        <Contact />
-      </main>
-      <ContactDock />
+      <Hero />
+      <Marquee />
+      <About />
+      <HomeOfferings />
+      <SipCalculator />
+      <Journey />
+      <Social />
+      <Testimonials />
+      <ContactBanner />
     </>
   );
 }

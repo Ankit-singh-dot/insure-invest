@@ -13,7 +13,7 @@ export function SectionLabel({
     <p
       className={cn(
         "whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.18em]",
-        tone === "dark" ? "text-navy" : "text-paper/70",
+        tone === "dark" ? "text-navy" : "text-white/75",
         className,
       )}
     >

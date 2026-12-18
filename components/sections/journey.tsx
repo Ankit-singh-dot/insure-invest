@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   motion,
   useScroll,
@@ -11,6 +12,7 @@ import {
 import { journey } from "@/lib/content";
 import { MaskLines, Reveal, usePrefersReducedMotion } from "@/components/motion";
 import { SectionLabel } from "@/components/ui/section-label";
+import { cn } from "@/lib/utils";
 
 function Heading() {
   return (
@@ -18,7 +20,7 @@ function Heading() {
       <SectionLabel tone="light">
         The journey
       </SectionLabel>
-      <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.75rem)] leading-[1] tracking-[-0.03em]">
+      <h2 className="serif mt-6 text-[clamp(2rem,4vw,3.75rem)] leading-[1.02] tracking-[-0.03em] text-white md:mt-8">
         <MaskLines
           lines={[
             "From the",
@@ -42,7 +44,7 @@ function Card({
 }) {
   return (
     <article className={className}>
-      <div className="@container group relative aspect-[4/5] overflow-hidden rounded-[6px] bg-ink-2">
+      <div className="@container group relative aspect-[4/5] overflow-hidden rounded-[8px] bg-[#043871]">
         <Image
           src={item.image}
           alt={item.alt}
@@ -50,18 +52,18 @@ function Card({
           sizes="(min-width: 1024px) 30vw, 80vw"
           className="photo photo-warm object-cover transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.05]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#043871]/90 via-[#043871]/15 to-transparent" />
         <p
           aria-hidden
-          className="serif absolute -bottom-[0.18em] left-4 text-[21cqw] italic leading-none tracking-[-0.04em] text-paper/90"
+          className="serif absolute -bottom-[0.18em] left-4 text-[21cqw] italic leading-none tracking-[-0.04em] text-white/95"
         >
           {item.step}
         </p>
       </div>
-      <h3 className="serif mt-6 text-[clamp(1.35rem,1.9vw,1.7rem)] leading-tight tracking-tight">
+      <h3 className="serif mt-4 text-[clamp(1.35rem,1.9vw,1.75rem)] leading-tight tracking-tight text-white md:mt-5">
         {item.title}
       </h3>
-      <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-paper/60">
+      <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-white/80">
         {item.body}
       </p>
     </article>
@@ -100,14 +102,18 @@ function PinnedTrack() {
     <section
       ref={section}
       aria-label="From the first rupee to freedom"
-      className="relative hidden bg-ink text-paper lg:block"
+      className="relative hidden bg-gradient-to-br from-[#005099] via-[#034484] to-[#043871] text-white lg:block"
       style={{ height: `calc(100svh + ${distance}px)` }}
     >
       <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden pb-16 pt-[72px]">
-        <motion.div ref={track} style={{ x }} className="flex w-max items-end gap-10 pl-10 pr-[12vw] xl:pl-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]">
+        <motion.div
+          ref={track}
+          style={{ x }}
+          className="flex w-max items-end gap-10 pl-10 pr-[12vw] xl:pl-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]"
+        >
           <div className="w-[34vw] max-w-[520px] shrink-0 self-center pr-10">
             <Heading />
-            <p className="mt-8 max-w-sm text-[16px] leading-relaxed text-paper/60">
+            <p className="mt-8 max-w-sm text-[16px] leading-relaxed text-white/75">
               Every plan we build follows the same arc. Keep scrolling to walk
               through it.
             </p>
@@ -124,39 +130,133 @@ function PinnedTrack() {
           ))}
         </motion.div>
 
-        <div className="absolute inset-x-10 bottom-10 h-px bg-paper/15 xl:inset-x-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]">
-          <motion.div style={{ scaleX: bar }} className="h-px origin-left bg-paper" />
+        <div className="absolute inset-x-10 bottom-10 h-px bg-white/20 xl:inset-x-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))]">
+          <motion.div style={{ scaleX: bar }} className="h-px origin-left bg-white" />
         </div>
       </div>
     </section>
   );
 }
 
-/** Mobile & tablet: a swipeable, snapping row. */
+/** Mobile & tablet: smooth horizontal swipe + step pills + arrow controls. */
 function StackedTrack({ className = "" }: { className?: string }) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollToStep = useCallback((index: number) => {
+    const clamped = Math.max(0, Math.min(journey.length - 1, index));
+    const el = scrollerRef.current;
+    const card = cardRefs.current[clamped];
+    if (!el || !card) return;
+    const leftPadding = parseFloat(getComputedStyle(el).paddingLeft) || 20;
+    el.scrollTo({
+      left: Math.max(0, card.offsetLeft - leftPadding),
+      behavior: "smooth",
+    });
+    setActiveIndex(clamped);
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const leftPadding = parseFloat(getComputedStyle(el).paddingLeft) || 20;
+    const scrollPos = el.scrollLeft + leftPadding + 40;
+    let closest = 0;
+    let minDiff = Infinity;
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const diff = Math.abs(card.offsetLeft - scrollPos);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = idx;
+      }
+    });
+    setActiveIndex(closest);
+  }, []);
+
   return (
     <section
       aria-label="From the first rupee to freedom"
-      className={`bg-ink py-24 text-paper md:py-32 ${className}`}
+      className={`bg-gradient-to-br from-[#005099] to-[#043871] py-16 text-white md:py-24 ${className}`}
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <Heading />
-        <Reveal className="mt-6 max-w-md text-[16px] leading-relaxed text-paper/60">
-          <p>Every plan we build follows the same arc. Swipe through it.</p>
+        <Reveal className="mt-4 max-w-md text-[15.5px] leading-relaxed text-white/80">
+          <p>Every plan we build follows the same arc. Swipe or tap a step below.</p>
         </Reveal>
+
+        {/* Step switcher + Prev/Next controls for effortless mobile/tablet navigation */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {journey.map((item, idx) => (
+              <button
+                key={item.step}
+                type="button"
+                onClick={() => scrollToStep(idx)}
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors",
+                  activeIndex === idx
+                    ? "border-white bg-white text-navy"
+                    : "border-white/25 bg-transparent text-white/85 hover:border-white/60",
+                )}
+              >
+                {item.step}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollToStep(activeIndex - 1)}
+              disabled={activeIndex === 0}
+              aria-label="Previous step"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-navy disabled:opacity-35"
+            >
+              <ChevronLeft className="size-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToStep(activeIndex + 1)}
+              disabled={activeIndex === journey.length - 1}
+              aria-label="Next step"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-navy disabled:opacity-35"
+            >
+              <ChevronRight className="size-4" aria-hidden />
+            </button>
+          </div>
+        </div>
       </div>
+
       <div
+        ref={scrollerRef}
+        onScroll={handleScroll}
         data-lenis-prevent-horizontal
-        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-5 pb-6 [scrollbar-width:none] md:gap-8 md:px-10 xl:px-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] [&::-webkit-scrollbar]:hidden"
+        className="mt-8 flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain px-5 pb-4 [scrollbar-width:none] touch-pan-x md:gap-7 md:px-10 [&::-webkit-scrollbar]:hidden"
       >
-        {journey.map((item) => (
-          <Card
+        {journey.map((item, idx) => (
+          <div
             key={item.step}
-            item={item}
-            className="w-[78vw] max-w-[380px] shrink-0 snap-start scroll-ml-5 md:scroll-ml-10"
-          />
+            ref={(node) => {
+              cardRefs.current[idx] = node;
+            }}
+            className="w-[80vw] max-w-[360px] shrink-0 snap-start scroll-ml-5 md:scroll-ml-10"
+          >
+            <Card item={item} />
+          </div>
         ))}
-        <span aria-hidden className="w-1 shrink-0" />
+        <span aria-hidden className="w-2 shrink-0" />
+      </div>
+
+      {/* Interactive progress indicator */}
+      <div className="mx-auto mt-4 max-w-[1400px] px-5 md:px-10">
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/20">
+          <div
+            className="h-full bg-white transition-all duration-300"
+            style={{ width: `${((activeIndex + 1) / journey.length) * 100}%` }}
+          />
+        </div>
       </div>
     </section>
   );

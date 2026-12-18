@@ -1,101 +1,19 @@
 "use client";
 
-import { motion } from "motion/react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { awards, links, mission, team } from "@/lib/content";
-import { CountUp, MaskLines, ParallaxImage, Reveal, usePrefersReducedMotion } from "@/components/motion";
+import { awards, links, team } from "@/lib/content";
+import { MaskLines, ParallaxImage, Reveal } from "@/components/motion";
 import { SectionLabel } from "@/components/ui/section-label";
-
-export function Mission() {
-  const reduce = usePrefersReducedMotion();
-  return (
-    <section id="mission" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <SectionLabel>Our mission</SectionLabel>
-          <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
-            <MaskLines
-              lines={[
-                "No one should face",
-                <span key="k1">
-                  financial uncertainty <span className="italic text-navy">alone.</span>
-                </span>,
-              ]}
-            />
-          </h2>
-
-          <Reveal className="mt-14 rounded-[6px] border border-rule bg-card p-7 md:p-9">
-            <div className="flex items-end justify-between gap-6">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                  Families served today
-                </p>
-                <p className="serif mt-3 text-4xl tracking-tight sm:text-[2.75rem] md:text-5xl">
-                  <CountUp value={350} />
-                  <span className="text-navy">+</span>
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                  Goal by 2027
-                </p>
-                <p className="serif mt-3 text-4xl tracking-tight text-ink/40 sm:text-[2.75rem] md:text-5xl">
-                  1,000+
-                </p>
-              </div>
-            </div>
-            <div className="relative mt-8 h-[3px] overflow-hidden rounded-full bg-ink/10">
-              <motion.div
-                className="absolute inset-y-0 left-0 rounded-full bg-navy"
-                initial={reduce ? false : { width: 0 }}
-                whileInView={{ width: "35%" }}
-                viewport={{ once: true }}
-                transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-                style={reduce ? { width: "35%" } : undefined}
-              />
-            </div>
-            <div className="mt-3 flex justify-between font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
-              <span>1999</span>
-              <span>2027</span>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="lg:col-span-5 lg:col-start-8">
-          <ParallaxImage
-            src="/images/web/conversation.jpg"
-            alt="Four women talking over coffee at a cafe table"
-            sizes="(min-width: 1024px) 36vw, 100vw"
-            strength={8}
-            className="aspect-[16/10] rounded-[4px] bg-paper-2"
-          />
-          <ul className="mt-10 border-t border-rule">
-            {mission.map((m, i) => (
-              <Reveal
-                as="li"
-                key={i}
-                delay={i * 0.06}
-                className="flex gap-5 border-b border-rule py-6 text-[16px] leading-relaxed text-ink/80"
-              >
-                <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-navy" />
-                {m}
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Recognition() {
   return (
-    <section id="recognition" className="border-t border-rule bg-paper-2 py-24 md:py-36">
+    <section id="recognition" className="bg-paper-2 py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
             <SectionLabel>Rewards &amp; recognition</SectionLabel>
-            <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
+            <h2 className="serif mt-6 text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.02] tracking-[-0.03em] text-ink">
               <MaskLines
                 lines={[
                   "Two decades",
@@ -106,67 +24,73 @@ export function Recognition() {
                 ]}
               />
             </h2>
-          </div>
-          <Reveal className="flex flex-col justify-end gap-8 md:col-span-6 md:col-start-7">
-            <div className="grid grid-cols-3 divide-x divide-rule border-y border-rule">
+
+            <div className="mt-8 grid grid-cols-3 divide-x divide-rule border-y border-rule">
               {[
                 ["9", "Honours"],
                 ["2×", "MDRT qualifier"],
                 ["3", "Countries"],
               ].map(([n, l]) => (
-                <div key={l} className="px-4 py-6 first:pl-0">
-                  <p className="serif text-3xl tracking-tight md:text-4xl">{n}</p>
-                  <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+                <div key={l} className="px-4 py-5 first:pl-0">
+                  <p className="serif text-3xl tracking-tight text-ink md:text-4xl">{n}</p>
+                  <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
                     {l}
                   </p>
                 </div>
               ))}
             </div>
+
             <a
               href={links.reviews}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 self-start text-[15px] font-medium"
+              className="group mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-navy"
             >
               <span className="link-line pb-0.5">Read what our clients say</span>
-              <ArrowUpRight className="size-4 text-navy transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
+          </div>
+
+          <Reveal className="lg:col-span-6">
+            <div className="overflow-hidden rounded-[8px] bg-navy">
+              <ParallaxImage
+                src="/images/lively/recognition-celebration.jpg"
+                alt="Gleaming brass and crystal excellence trophies with warm celebratory lights"
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                strength={8}
+                className="aspect-[16/10]"
+              />
+            </div>
           </Reveal>
         </div>
 
-        <div className="mt-16 md:mt-24" role="table" aria-label="Awards and recognition">
-          <div
-            role="row"
-            className="hidden grid-cols-12 gap-4 border-b border-ink/30 pb-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted md:grid"
-          >
-            <span role="columnheader" className="col-span-2">Year</span>
-            <span role="columnheader" className="col-span-4">Recognition</span>
-            <span role="columnheader" className="col-span-4">Programme</span>
-            <span role="columnheader" className="col-span-2 text-right">Where</span>
-          </div>
+        <ol className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {awards.map((a, i) => (
-            <Reveal key={i} delay={(i % 5) * 0.04}>
-              <div
-                role="row"
-                className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-1 border-b border-rule py-6 transition-colors duration-500 hover:bg-paper/60 md:grid-cols-12 md:items-baseline md:gap-4"
-              >
-                <span role="cell" className="serif row-span-2 text-2xl tracking-tight text-ink/50 transition-colors duration-500 group-hover:text-brass md:col-span-2 md:row-span-1 md:text-[1.7rem]">
+            <Reveal
+              as="li"
+              key={`${a.year}-${a.title}-${i}`}
+              delay={(i % 3) * 0.05}
+              className="group flex flex-col justify-between rounded-[8px] border border-rule bg-paper p-6 transition-colors duration-300 hover:border-navy/35"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="serif text-2xl tracking-tight text-navy/60 transition-colors group-hover:text-brass">
                   {a.year}
                 </span>
-                <span role="cell" className="serif text-xl tracking-tight md:col-span-4 md:text-2xl">
+                {a.place && (
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                    {a.place}
+                  </span>
+                )}
+              </div>
+              <div className="mt-5">
+                <h3 className="serif text-2xl leading-tight tracking-tight text-ink transition-colors group-hover:text-navy">
                   {a.title}
-                </span>
-                <span role="cell" className="text-[14.5px] text-muted md:col-span-4">
-                  {a.detail}
-                  {a.place && <span className="md:hidden"> · {a.place}</span>}
-                </span>
-                <span role="cell" className="hidden text-right font-mono text-[11px] uppercase tracking-[0.16em] text-ink/70 md:col-span-2 md:block">
-                  {a.place || "—"}
-                </span>
+                </h3>
+                <p className="mt-1.5 text-[14.5px] text-muted">{a.detail}</p>
               </div>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -174,20 +98,41 @@ export function Recognition() {
 
 export function Team() {
   return (
-    <section id="team" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+    <section id="team" className="mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-24">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <ParallaxImage
-            src="/images/web/team-office.jpg"
-            alt="A team working together around a long table in a bright office"
-            sizes="(min-width: 1024px) 38vw, 100vw"
-            strength={10}
-            className="aspect-[4/5] rounded-[4px] bg-paper-2 sm:aspect-[16/10] lg:aspect-[4/5]"
-          />
+          <div className="grid grid-cols-12 gap-3">
+            <ParallaxImage
+              src="/images/lively/team-collaboration.jpg"
+              alt="Smiling Indian financial advisory team collaborating warmly around a sunlit table"
+              sizes="(min-width: 1024px) 38vw, 100vw"
+              strength={8}
+              className="col-span-12 aspect-[4/3] rounded-[8px] bg-paper-2"
+            />
+            <div className="group relative col-span-7 aspect-[16/10] overflow-hidden rounded-[8px] bg-paper-2">
+              <Image
+                src="/images/people7.jpg"
+                alt="Team members working together on laptops"
+                fill
+                sizes="(min-width: 1024px) 24vw, 60vw"
+                className="photo photo-warm object-cover group-hover:scale-105"
+              />
+            </div>
+            <div className="group relative col-span-5 aspect-[16/10] overflow-hidden rounded-[8px] bg-paper-2">
+              <Image
+                src="/images/web/team-office.jpg"
+                alt="Advisory team working around a bright office table"
+                fill
+                sizes="(min-width: 1024px) 16vw, 40vw"
+                className="photo photo-warm object-cover group-hover:scale-105"
+              />
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col lg:col-span-6 lg:col-start-7">
+
+        <div className="flex flex-col lg:col-span-7">
           <SectionLabel>The team</SectionLabel>
-          <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
+          <h2 className="serif mt-6 text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.02] tracking-[-0.03em] text-ink">
             <MaskLines
               lines={[
                 "The people behind",
@@ -197,18 +142,21 @@ export function Team() {
               ]}
             />
           </h2>
-          <ul className="mt-auto grid grid-cols-1 gap-px overflow-hidden rounded-[6px] border border-rule bg-rule pt-0 sm:grid-cols-2 lg:mt-16 max-lg:mt-12">
+
+          <ul className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-[8px] border border-rule bg-rule sm:grid-cols-2">
             {team.map((t, i) => (
               <Reveal
                 as="li"
                 key={t.role}
                 delay={i * 0.06}
-                className="flex flex-col bg-card p-7"
+                className="flex flex-col bg-card p-6 md:p-7"
               >
-                <div>
-                  <h3 className="serif text-2xl leading-tight tracking-tight">{t.role}</h3>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{t.body}</p>
-                </div>
+                <h3 className="serif text-2xl leading-tight tracking-tight text-ink">
+                  {t.role}
+                </h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
+                  {t.body}
+                </p>
               </Reveal>
             ))}
           </ul>

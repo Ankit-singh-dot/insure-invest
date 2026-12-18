@@ -1,11 +1,11 @@
 // All copy here is taken from the "Insure and Invest company introduction" deck.
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Story", href: "#story" },
-  { label: "Services", href: "#services" },
-  { label: "Recognition", href: "#recognition" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Story & Values", href: "/story" },
+  { label: "Services", href: "/services" },
+  { label: "Recognition", href: "/recognition" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const stats = [
@@ -19,53 +19,93 @@ export const values = [
   {
     title: "Accessible",
     body: "We want to create a world where financial security is easy and accessible for everyone.",
+    image: "/images/lively/offer-workshop.jpg",
+    alt: "Friendly interactive financial literacy workshop with smiling families",
   },
   {
     title: "Transparent",
     body: "Our vision is to change the way people look at financial planning: less complicated, more transparent.",
+    image: "/images/lively/journey-plan.jpg",
+    alt: "Advisor and client smiling over a clear financial plan on a tablet",
   },
   {
     title: "Understood",
     body: "We're building a future where people don't just buy insurance or invest blindly, but understand how it works for them.",
+    image: "/images/lively/hero-advisor-couple.jpg",
+    alt: "Advisor walking a young couple through their options over chai",
   },
   {
     title: "Informed",
     body: "By focusing on transparency and education, we empower people to make smart, informed financial decisions.",
+    image: "/images/lively/offer-tax-strategy.jpg",
+    alt: "Client smiling while calmly organizing financial documents in morning sunlight",
   },
 ];
 
-export const services = [
+export type ServiceCategory = "all" | "foundation" | "growth" | "care";
+
+export const services: {
+  title: string;
+  body: string;
+  category: Exclude<ServiceCategory, "all">;
+  image: string;
+  alt: string;
+}[] = [
   {
     title: "Financial planning, explained",
     body: "Educate the need to undertake financial planning.",
+    category: "foundation",
+    image: "/images/lively/offer-workshop.jpg",
+    alt: "Financial education workshop in a bright room",
   },
   {
     title: "Clarity on your goals",
     body: "Assist in understanding financial goals.",
+    category: "foundation",
+    image: "/images/lively/hero-family-home.jpg",
+    alt: "Happy multi-generational Indian family at home",
   },
   {
     title: "Risk profiling",
     body: "Help to evaluate your financial risk profile.",
+    category: "foundation",
+    image: "/images/lively/journey-protect.jpg",
+    alt: "Parents lifting their smiling child outdoors",
   },
   {
     title: "Scheme selection",
     body: "Assist in the selection and understanding of schemes.",
+    category: "growth",
+    image: "/images/lively/journey-plan.jpg",
+    alt: "Advisor and client comparing schemes on a tablet",
   },
   {
     title: "Execution & operations",
     body: "Support in execution and day-to-day operations.",
+    category: "care",
+    image: "/images/lively/team-collaboration.jpg",
+    alt: "Advisory team coordinating operations around a wooden table",
   },
   {
     title: "Financial concepts",
     body: "Help to understand financial concepts.",
+    category: "foundation",
+    image: "/images/lively/values-joyful-friends.jpg",
+    alt: "Friends chatting happily at a sunlit café",
   },
   {
     title: "Regular updates",
     body: "Share regular information updates about current affairs.",
+    category: "care",
+    image: "/images/web/conversation.jpg",
+    alt: "People discussing updates over coffee",
   },
   {
     title: "Review & rebalancing",
     body: "Support with portfolio review and rebalancing.",
+    category: "growth",
+    image: "/images/lively/offer-portfolio-review.jpg",
+    alt: "Portfolio review workspace with laptop and coffee cups",
   },
 ];
 
@@ -76,6 +116,39 @@ export const offers = [
   "Annual Financial checkups",
   "Tax Planning and Strategy",
   "Insurance Planning",
+];
+
+export const offerDetails = [
+  {
+    title: "Educational workshops and webinars",
+    blurb: "Plain-language sessions that make saving, investing and protection click.",
+    image: "/images/lively/offer-workshop.jpg",
+    alt: "Interactive financial literacy workshop with smiling participants",
+  },
+  {
+    title: "Personalized Financial Planning",
+    blurb: "Tailored roadmaps shaped around your family's goals and risk appetite.",
+    image: "/images/lively/journey-plan.jpg",
+    alt: "Advisor explaining a tailored plan to a smiling client",
+  },
+  {
+    title: "Annual Financial checkups",
+    blurb: "Yearly reviews to keep allocations healthy as your life evolves.",
+    image: "/images/lively/team-collaboration.jpg",
+    alt: "Team reviewing client annual plans together",
+  },
+  {
+    title: "Tax Planning and Strategy",
+    blurb: "Structured early so March is calm, organised and predictable.",
+    image: "/images/lively/offer-tax-strategy.jpg",
+    alt: "Smiling client organizing tax documents in morning sunlight",
+  },
+  {
+    title: "Insurance Planning",
+    blurb: "Health, life and general cover chosen to genuinely protect your family.",
+    image: "/images/lively/hero-family-home.jpg",
+    alt: "Multi-generational Indian family laughing together at home",
+  },
 ];
 
 export const mission = [
@@ -179,9 +252,80 @@ export const links = {
   youtube: "https://youtube.com/@insureinvest4461",
   instagram: "https://www.instagram.com/insureandinvest5",
   facebook: "https://www.facebook.com/share/19y4CXfGvh/",
-  reviews: "http://bit.ly/4jPe9fL",
+  reviews: "https://share.google/YhnI7MKZGaKVk1veB",
+  maps: "https://share.google/YhnI7MKZGaKVk1veB",
   whatsapp: "https://wa.me/919619066722",
 };
+
+export const officeAddress = {
+  line1: "Shop No. 5, Royal Mangal Building, NP Thakkar Rd,",
+  line2: "Navpada, Vile Parle East, Mumbai, Maharashtra 400057",
+};
+
+export const googleRating = {
+  score: "4.9",
+  count: 8,
+  url: "https://share.google/YhnI7MKZGaKVk1veB",
+};
+
+export const testimonials = [
+  {
+    name: "Jignesh Soni",
+    meta: "Google Review",
+    quote:
+      "I have been investing with Insure & Invest since the time of their inception and time I have started in MF, other Financial products. It's been more than a decade of working relationship and is being growing as time pass. A very good, reliable & hassle-free services and professional with good work ethics.",
+    url: "https://www.google.com/maps/contrib/107400115026412028135/reviews?hl=en-GB",
+  },
+  {
+    name: "Mansi Shah",
+    meta: "Google Review",
+    quote:
+      "I have been investing my money with them since the time i have started building my capital, it has always been a hassle free service! All queries addressed from time to time and financial planning advices given.",
+    url: "https://www.google.com/maps/contrib/100865767024792673020/reviews?hl=en-GB",
+  },
+  {
+    name: "Saurabh Parekh",
+    meta: "Local Guide · Google Review",
+    quote:
+      "I have been investing with them since 1 and half years now, my experience has been amazing and I have got good returns through them.",
+    url: "https://www.google.com/maps/contrib/118163253075994921889/reviews?hl=en-GB",
+  },
+  {
+    name: "Pooja Dedhia",
+    meta: "Google Review",
+    quote:
+      "I have been investing with insure and invest since 1 and half years now, my experience has been good, got a lot of knowledge and good guidance.",
+    url: "https://www.google.com/maps/contrib/117692363060074643658/reviews?hl=en-GB",
+  },
+  {
+    name: "Himesh Mankad",
+    meta: "Google Review",
+    quote:
+      "Prompt Service, Best Advices, Friendly Advisors led to solid return on investment for me. Strongly recommended.",
+    url: "https://www.google.com/maps/contrib/118420798099831846905/reviews?hl=en-GB",
+  },
+  {
+    name: "Manasvi Bansal",
+    meta: "Google Review",
+    quote:
+      "Great services, always available to help you out and plan your finances! Must contact them for reliable financial advices!",
+    url: "https://www.google.com/maps/contrib/105760099588510814366/reviews?hl=en-GB",
+  },
+  {
+    name: "Chidanand Patil",
+    meta: "Google Review",
+    quote:
+      "Service is really good. They give us a good knowledge about market, mutual fund and Insurance. Staff is very well knowledgeable and helpful.",
+    url: "https://www.google.com/maps/contrib/113002621807316659651/reviews?hl=en-GB",
+  },
+  {
+    name: "Jash Parmar",
+    meta: "Google Review",
+    quote:
+      "I have been investing with them since 2 and half years now, my experience has been good and I have got good returns through them.",
+    url: "https://www.google.com/maps/contrib/113474408508896064442/reviews?hl=en-GB",
+  },
+];
 
 export type SocialKey = "instagram" | "youtube" | "facebook" | "website";
 
@@ -227,36 +371,100 @@ export const journey = [
     step: "Protect",
     title: "First, a safety net.",
     body: "Health, life and general insurance chosen for your family, so one bad day never undoes years of work.",
-    image: "/images/web/protect.jpg",
-    alt: "Many hands stacked together",
+    image: "/images/lively/journey-protect.jpg",
+    alt: "Smiling Indian parents lifting their young daughter outdoors in golden sunlight",
   },
   {
     step: "Save",
     title: "Then, a habit.",
     body: "Small, regular amounts set aside with purpose, each tied to a goal you can name.",
-    image: "/images/web/save.jpg",
-    alt: "Rolled rupee notes of different values",
+    image: "/images/lively/journey-save.jpg",
+    alt: "Hands placing Indian rupee notes and coins beside a linen notebook and cup of chai",
   },
   {
     step: "Grow",
     title: "Patience, compounding.",
     body: "Schemes selected for your risk profile, reviewed and rebalanced as life changes.",
-    image: "/images/web/grow.jpg",
-    alt: "A row of flowers, each taller than the last",
+    image: "/images/lively/journey-grow.jpg",
+    alt: "Lush green plants and young shoots bathed in warm golden-hour sunlight",
   },
   {
     step: "Plan",
     title: "Taxes, handled early.",
     body: "Tax planning and annual check-ups, so March is never a scramble.",
-    image: "/images/web/plan.jpg",
-    alt: "A hand-drawn rising graph with a pen and ruler",
+    image: "/images/lively/journey-plan.jpg",
+    alt: "Smiling financial planner walking a client through a clear roadmap on a tablet",
   },
   {
     step: "Freedom",
     title: "And one day, the choice to stop.",
     body: "Financial freedom and, if you want it, an early retirement. The reason we started.",
-    image: "/images/web/freedom.jpg",
-    alt: "Desert buttes at sunset under an open sky",
+    image: "/images/lively/journey-freedom.jpg",
+    alt: "Happy Indian couple enjoying morning tea on a sunny veranda overlooking palm trees",
+  },
+];
+
+export const youtubeVideos = [
+  {
+    id: "K_ALbZZ6mQg",
+    title: "Term Insurance Simplified",
+    topic: "Protection basics",
+    thumbnail: "/images/social/yt-K_ALbZZ6mQg.jpg",
+    url: "https://www.youtube.com/watch?v=K_ALbZZ6mQg",
+  },
+  {
+    id: "6KVqeM8vAMU",
+    title: "Guaranteed Return Plans",
+    topic: "Savings & income",
+    thumbnail: "/images/social/yt-6KVqeM8vAMU.jpg",
+    url: "https://www.youtube.com/watch?v=6KVqeM8vAMU",
+  },
+  {
+    id: "SX_pJL1Fb1Q",
+    title: "Importance of Super Top-Up Policy",
+    topic: "Health cover",
+    thumbnail: "/images/social/yt-SX_pJL1Fb1Q.jpg",
+    url: "https://www.youtube.com/watch?v=SX_pJL1Fb1Q",
+  },
+  {
+    id: "EXkPQ_C7hs4",
+    title: "Special Health Insurance Plans",
+    topic: "Family health",
+    thumbnail: "/images/social/yt-EXkPQ_C7hs4.jpg",
+    url: "https://www.youtube.com/watch?v=EXkPQ_C7hs4",
+  },
+];
+
+export const instagramPosts = [
+  {
+    src: "/images/social/ig-1.jpg",
+    title: "Go for your SIP today",
+    alt: "Go for your SIP today and stay on track to achieve your financial goals",
+  },
+  {
+    src: "/images/social/ig-2.jpg",
+    title: "Same SIP. Same goal. Different start.",
+    alt: "Comparison showing starting a SIP at age 25 vs age 35",
+  },
+  {
+    src: "/images/social/ig-3.jpg",
+    title: "Your health policy may pay less than you think",
+    alt: "Health insurance fine print: 3 clauses to check before you claim",
+  },
+  {
+    src: "/images/social/ig-4.jpg",
+    title: "Mutual Funds kaam karte hain",
+    alt: "Classic movie meme on how Mutual Funds work quietly in the background",
+  },
+  {
+    src: "/images/social/ig-5.jpg",
+    title: "Inflation Check: ₹1 lakh today vs 10 years",
+    alt: "Inflation check showing ₹1,00,000 buying power in 10 years at 6% inflation",
+  },
+  {
+    src: "/images/social/ig-6.jpg",
+    title: "Parents on pension? Life certificate reminder",
+    alt: "Gentle reminder on 3 easy ways to submit pension life certificate by 30 November",
   },
 ];
 

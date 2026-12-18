@@ -1,25 +1,41 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import {
-  ArrowUpRight,
-  CalendarCheck,
-  Compass,
-  GraduationCap,
-  ReceiptText,
-  ShieldCheck,
-} from "lucide-react";
-import { offers, services } from "@/lib/content";
+  offerDetails,
+  offers,
+  services,
+  type ServiceCategory,
+} from "@/lib/content";
 import { MaskLines, ParallaxImage, Reveal } from "@/components/motion";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ButtonLink } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const serviceTabs: { id: ServiceCategory; label: string }[] = [
+  { id: "all", label: "All (8)" },
+  { id: "foundation", label: "Clarity & Basics" },
+  { id: "growth", label: "Schemes & Growth" },
+  { id: "care", label: "Ongoing Care" },
+];
 
 export function Services() {
+  const [activeTab, setActiveTab] = useState<ServiceCategory>("all");
+
+  const visibleServices =
+    activeTab === "all"
+      ? services
+      : services.filter((s) => s.category === activeTab);
+
   return (
-    <section id="services" className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+    <section id="services" className="mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-24">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
+          <div className="lg:sticky lg:top-24">
             <SectionLabel>Services we provide</SectionLabel>
-            <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
+            <h2 className="serif mt-6 text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.02] tracking-[-0.03em] text-ink">
               <MaskLines
                 lines={[
                   "A wide range of",
@@ -30,121 +46,255 @@ export function Services() {
                 ]}
               />
             </h2>
-            <ParallaxImage
-              src="/images/web/market-screen.jpg"
-              alt="A market chart on a monitor"
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              strength={8}
-              className="mt-12 aspect-[16/11] rounded-[4px] bg-paper-2"
-            />
+            <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-muted">
+              From explaining core concepts over a cup of chai to rebalancing your
+              portfolio year after year — we stay beside you at every step.
+            </p>
+
+            <div className="mt-8 grid grid-cols-12 gap-3">
+              <ParallaxImage
+                src="/images/lively/hero-advisor-couple.jpg"
+                alt="Financial advisor warmly guiding a smiling couple"
+                sizes="(min-width: 1024px) 26vw, 70vw"
+                strength={8}
+                className="col-span-8 aspect-[4/3] rounded-[8px] bg-paper-2"
+              />
+              <div className="group relative col-span-4 aspect-[3/4] overflow-hidden rounded-[8px] bg-paper-2 sm:aspect-auto">
+                <Image
+                  src="/images/lively/offer-portfolio-review.jpg"
+                  alt="Portfolio review desk with laptop and coffee cups"
+                  fill
+                  sizes="(min-width: 1024px) 14vw, 30vw"
+                  className="photo photo-warm object-cover group-hover:scale-105"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
-        <ol className="border-t border-rule lg:col-span-7">
-          {services.map((s, i) => (
-            <Reveal
-              as="li"
-              key={s.title}
-              delay={(i % 4) * 0.05}
-              className="group border-b border-rule"
-            >
-              <div className="grid grid-cols-[1fr_auto] items-start gap-4 py-7 transition-[padding] duration-500 ease-out-soft group-hover:pl-3 md:py-9">
-                <div>
-                  <h3 className="serif text-[clamp(1.35rem,2.1vw,1.8rem)] leading-tight tracking-tight transition-colors duration-500 group-hover:text-navy">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] text-muted">{s.body}</p>
+        <div className="lg:col-span-7">
+          <div
+            role="tablist"
+            aria-label="Filter services by stage"
+            className="flex flex-wrap gap-2 pb-6"
+          >
+            {serviceTabs.map((tab) => {
+              const selected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={selected}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    "rounded-full border px-4 py-2 text-[13px] font-medium transition-colors duration-300",
+                    selected
+                      ? "border-navy bg-navy text-white"
+                      : "border-rule bg-card text-ink/80 hover:border-navy/40 hover:text-navy",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {visibleServices.map((s, i) => (
+              <Reveal
+                as="li"
+                key={s.title}
+                delay={(i % 4) * 0.04}
+                className="group flex flex-col overflow-hidden rounded-[8px] border border-rule bg-card transition-colors duration-300 hover:border-navy/35"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
+                  <Image
+                    src={s.image}
+                    alt={s.alt}
+                    fill
+                    sizes="(min-width: 1024px) 26vw, (min-width: 640px) 45vw, 95vw"
+                    className="photo photo-warm object-cover object-[50%_25%] transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                  />
                 </div>
-                <ArrowUpRight
-                  aria-hidden
-                  className="mt-2 size-5 -translate-x-2 text-navy opacity-0 transition-all duration-500 ease-out-soft group-hover:translate-x-0 group-hover:opacity-100"
-                />
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+                <div className="flex flex-1 items-start justify-between gap-3 p-5">
+                  <div>
+                    <h3 className="serif text-[1.35rem] leading-tight tracking-tight text-ink transition-colors duration-300 group-hover:text-navy">
+                      {s.title}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
+                      {s.body}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="mt-1 size-4 shrink-0 text-navy/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy"
+                  />
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
 }
 
-const offerIcons = [GraduationCap, Compass, CalendarCheck, ReceiptText, ShieldCheck];
+export function HomeOfferings() {
+  return (
+    <section className="bg-paper-2 py-16 md:py-24">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <SectionLabel>What we offer</SectionLabel>
+            <h2 className="serif mt-5 text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.02] tracking-[-0.03em] text-ink">
+              Everything we do for{" "}
+              <span className="italic text-navy">your family.</span>
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/services" variant="outline" arrow>
+              All services &amp; offers
+            </ButtonLink>
+            <ButtonLink href="#calculator" variant="primary">
+              SIP calculator
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              title: offers[0],
+              blurb: "Bring what you already hold. We review it plainly and show what is working and what is not.",
+              image: "/images/lively/offer-portfolio-review.jpg",
+              alt: "Portfolio review desk with laptop and coffee cups",
+            },
+            ...offerDetails,
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="group flex flex-col overflow-hidden rounded-[8px] border border-rule bg-paper transition-colors duration-300 hover:border-navy/35"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 95vw"
+                  className="photo photo-warm object-cover object-[50%_25%] transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-5 md:p-6">
+                <div>
+                  <h3 className="serif text-[1.4rem] leading-tight tracking-tight text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
+                    {item.blurb}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function Offers() {
-  const [featured, ...rest] = offers;
+  const featured = offers[0];
   return (
-    <section id="offers" className="bg-paper-2 py-24 md:py-36">
+    <section id="offers" className="bg-paper-2 py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <SectionLabel>Offers for clients</SectionLabel>
-            <h2 className="serif mt-8 text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">
+            <h2 className="serif mt-6 text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.02] tracking-[-0.03em] text-ink">
               <MaskLines
                 lines={[
                   "More than advice.",
-                  <span key="b" className="italic text-ink/50">
+                  <span key="b" className="italic text-navy">
                     A standing relationship.
                   </span>,
                 ]}
               />
             </h2>
           </div>
+          <p className="max-w-md text-[15.5px] leading-relaxed text-muted">
+            Every family starts with a conversation. Here is what we include
+            to keep your protection and wealth aligned year-round.
+          </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <Reveal className="group relative flex overflow-hidden rounded-[6px] bg-ink text-paper lg:col-span-5 lg:row-span-2">
-            {/* The photo is a background layer; the copy sets the card height,
-                so nothing is ever cropped on narrow screens. */}
+        <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <Reveal className="group relative flex overflow-hidden rounded-[8px] bg-navy text-white lg:col-span-5 lg:row-span-2">
             <div className="absolute inset-0">
               <Image
-                src="/images/web/signing-contract.jpg"
-                alt="A hand signing an agreement with a fountain pen"
+                src="/images/lively/offer-portfolio-review.jpg"
+                alt="Portfolio review desk with laptop, warm coffee cups, and reading glasses"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="photo object-cover opacity-85 transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.04]"
+                className="photo object-cover opacity-90 transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#043871] via-[#043871]/60 to-transparent" />
             </div>
-            <div className="relative flex min-h-[480px] w-full flex-col justify-end p-6 pt-40 sm:min-h-[420px] md:p-10 lg:min-h-[560px]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
+            <div className="relative flex min-h-[440px] w-full flex-col justify-end p-6 pt-36 sm:min-h-[420px] md:p-9 lg:min-h-[560px]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/80">
                 Start here
               </span>
-              <h3 className="serif mt-4 text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1] tracking-[-0.02em]">
+              <h3 className="serif mt-3 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.02] tracking-[-0.02em] text-white">
                 {featured}
               </h3>
-              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper/70">
+              <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/85">
                 Bring what you already hold. We&apos;ll look at it with you, and
                 tell you plainly what&apos;s working and what isn&apos;t.
               </p>
-              <ButtonLink href="#contact" variant="light" className="mt-8 self-start" arrow>
+              <ButtonLink href="/contact" variant="light" className="mt-7 self-start" arrow>
                 Request a review
               </ButtonLink>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-          {rest.map((o, i) => {
-            const Icon = offerIcons[i];
-            return (
+            {offerDetails.map((item, i) => (
               <Reveal
-                key={o}
+                key={item.title}
                 delay={0.05 * i}
-                className={[
-                  "group flex min-h-[180px] flex-col justify-between rounded-[6px] border border-rule bg-card p-6 transition-colors duration-500 hover:border-ink/30 sm:min-h-[240px] md:p-8",
-                  i === 4 ? "sm:col-span-2 sm:min-h-[200px]" : "",
-                ].join(" ")}
+                className={cn(
+                  "group flex flex-col overflow-hidden rounded-[8px] border border-rule bg-paper transition-colors duration-300 hover:border-navy/35",
+                  i === 4 ? "sm:col-span-2" : "",
+                )}
               >
-                <div className="flex items-start justify-between">
-                  <span className="inline-flex size-11 items-center justify-center rounded-full bg-navy-soft text-navy transition-colors duration-500 group-hover:bg-navy group-hover:text-paper">
-                    <Icon className="size-[18px]" strokeWidth={1.6} aria-hidden />
-                  </span>
+                <div
+                  className={cn(
+                    "relative overflow-hidden bg-paper-2",
+                    i === 4 ? "aspect-[16/7]" : "aspect-[16/9]",
+                  )}
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes={
+                      i === 4
+                        ? "(min-width: 1024px) 55vw, 100vw"
+                        : "(min-width: 1024px) 27vw, (min-width: 640px) 48vw, 100vw"
+                    }
+                    className="photo photo-warm object-cover object-[50%_25%] transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                  />
                 </div>
-                <h3 className="serif mt-8 text-[clamp(1.35rem,2vw,1.75rem)] leading-tight tracking-tight">
-                  {o}
-                </h3>
+                <div className="flex flex-1 flex-col justify-between p-5 md:p-6">
+                  <h3 className="serif text-[1.35rem] leading-tight tracking-tight text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted">
+                    {item.blurb}
+                  </p>
+                </div>
               </Reveal>
-            );
-          })}
+            ))}
           </div>
         </div>
       </div>

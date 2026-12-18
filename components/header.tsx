@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useLenis } from "lenis/react";
@@ -11,6 +13,7 @@ import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
@@ -40,13 +43,13 @@ export function Header() {
         className={cn(
           "transition-[background-color,border-color,backdrop-filter] duration-500",
           scrolled || open
-            ? "border-b border-rule bg-paper/85 backdrop-blur-md"
-            : "border-b border-transparent",
+            ? "border-b border-rule bg-paper/90 backdrop-blur-md"
+            : "border-b border-rule/60 bg-paper/75 backdrop-blur-sm",
         )}
       >
         <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-5 md:px-10">
-          <a
-            href="#top"
+          <Link
+            href="/"
             className="flex items-center gap-2.5"
             aria-label="Insure & Invest, home"
             onClick={() => setOpen(false)}
@@ -58,39 +61,50 @@ export function Header() {
               height={30}
               className="h-[30px] w-auto"
             />
-            <span className="serif text-[21px] leading-none tracking-tight">
+            <span className="serif text-[21px] leading-none tracking-tight text-ink">
               Insure <span className="italic text-navy">&amp;</span> Invest
             </span>
-          </a>
+          </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="rounded-full px-3.5 py-2 text-[13.5px] text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+              {nav.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors",
+                        active
+                          ? "bg-navy-soft text-navy"
+                          : "text-ink/75 hover:bg-navy-soft/50 hover:text-navy",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className={buttonClass("primary", "sm", "hidden md:inline-flex")}
             >
               Free portfolio review
-            </a>
+            </Link>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-rule lg:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-rule text-ink lg:hidden"
             >
               {open ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
@@ -99,7 +113,7 @@ export function Header() {
         <motion.div
           aria-hidden
           style={{ scaleX: progress }}
-          className="h-px origin-left bg-navy"
+          className="h-[2px] origin-left bg-navy"
         />
       </div>
 
@@ -117,23 +131,25 @@ export function Header() {
             <ul className="divide-y divide-rule border-y border-rule">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className="flex items-baseline justify-between py-4"
                   >
-                    <span className="serif text-[clamp(1.5rem,7vw,1.875rem)]">{item.label}</span>
-                  </a>
+                    <span className="serif text-[clamp(1.5rem,7vw,1.875rem)] text-ink">
+                      {item.label}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={() => setOpen(false)}
               className={buttonClass("primary", "lg", "mt-6 w-full")}
             >
               Book a free portfolio review
-            </a>
+            </Link>
             <ul className="mt-6 flex items-center justify-center gap-2">
               {socials.map((s) => (
                 <li key={s.key}>
@@ -142,7 +158,7 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-rule text-ink/80 transition-colors hover:bg-ink hover:text-paper"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-rule text-ink/80 transition-colors hover:bg-navy hover:text-white"
                   >
                     <SocialIcon name={s.key} className="size-[18px]" />
                   </a>

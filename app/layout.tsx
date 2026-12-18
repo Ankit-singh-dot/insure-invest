@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/sections/contact";
+import { ContactDock } from "@/components/contact-dock";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f2eb",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,8 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}
     >
-      <body className="grain min-h-full bg-paper text-ink">
-        <SmoothScroll>{children}</SmoothScroll>
+      <body className="min-h-full bg-paper text-ink">
+        <SmoothScroll>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <ContactDock />
+        </SmoothScroll>
       </body>
     </html>
   );

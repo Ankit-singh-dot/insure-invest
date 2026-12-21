@@ -55,16 +55,16 @@ export function Services() {
 
             <div className="mt-8 grid grid-cols-12 gap-3">
               <ParallaxImage
-                src="/images/lively/hero-advisor-couple.jpg"
-                alt="Financial advisor warmly guiding a smiling couple"
+                src="/images/lively/indian-annual-checkup.jpg"
+                alt="Financial advisor warmly guiding a smiling Indian couple at a wooden table"
                 sizes="(min-width: 1024px) 26vw, 70vw"
                 strength={8}
                 className="col-span-8 aspect-[4/3] rounded-[8px] bg-paper-2"
               />
               <div className="group relative col-span-4 aspect-[3/4] overflow-hidden rounded-[8px] bg-paper-2 sm:aspect-auto">
                 <Image
-                  src="/images/lively/offer-portfolio-review.jpg"
-                  alt="Portfolio review desk with laptop and coffee cups"
+                  src="/images/web/gold-coins.jpg"
+                  alt="Close-up of Indian five rupee coins"
                   fill
                   sizes="(min-width: 1024px) 14vw, 30vw"
                   className="photo photo-warm object-cover group-hover:scale-105"
@@ -241,7 +241,36 @@ export function HomeOfferings() {
               image: "/images/lively/offer-portfolio-review.jpg",
               alt: "Portfolio review desk with laptop and coffee cups",
             },
-            ...offerDetails,
+            {
+              title: offerDetails[0].title,
+              blurb: offerDetails[0].blurb,
+              image: offerDetails[0].image,
+              alt: offerDetails[0].alt,
+            },
+            {
+              title: offerDetails[1].title,
+              blurb: offerDetails[1].blurb,
+              image: "/images/lively/service-schemes-growth.jpg",
+              alt: "Advisor explaining a personalized plan to an Indian client on a tablet",
+            },
+            {
+              title: offerDetails[2].title,
+              blurb: offerDetails[2].blurb,
+              image: "/images/lively/indian-annual-checkup.jpg",
+              alt: "Indian advisor and couple smiling over annual review folders",
+            },
+            {
+              title: offerDetails[3].title,
+              blurb: offerDetails[3].blurb,
+              image: "/images/lively/indian-morning-clarity.jpg",
+              alt: "Warm sunlit desk with chai, notebook, and portfolio charts",
+            },
+            {
+              title: offerDetails[4].title,
+              blurb: offerDetails[4].blurb,
+              image: "/images/lively/indian-senior-parents.jpg",
+              alt: "Indian couple smiling outdoors with their senior parents",
+            },
           ].map((item) => (
             <div
               key={item.title}
@@ -303,11 +332,11 @@ export function Offers() {
           <Reveal className="group relative flex overflow-hidden rounded-[8px] bg-navy text-white lg:col-span-5 lg:row-span-2">
             <div className="absolute inset-0">
               <Image
-                src="/images/lively/offer-portfolio-review.jpg"
-                alt="Portfolio review desk with laptop, warm coffee cups, and reading glasses"
+                src="/images/lively/journey-plan.jpg"
+                alt="Indian advisor reviewing a personalized portfolio roadmap on a tablet"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="photo object-cover opacity-90 transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.04]"
+                className="photo object-cover object-top opacity-90 transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#043871] via-[#043871]/60 to-transparent" />
             </div>

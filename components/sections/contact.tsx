@@ -118,7 +118,7 @@ function EnquiryForm() {
 /** Compact blue CTA banner used on the Home page to invite visitors to /contact. */
 export function ContactBanner() {
   return (
-    <section className="bg-paper-2 py-16 md:py-20">
+    <section className="border-t border-rule bg-paper-2 py-16 md:py-20">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[10px] bg-gradient-to-br from-[#005099] to-[#043871] p-8 text-white md:grid-cols-12 md:p-12">
           <div className="md:col-span-7">
@@ -148,11 +148,11 @@ export function ContactBanner() {
           <div className="md:col-span-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-white/20">
               <Image
-                src="/images/lively/hero-advisor-couple.jpg"
-                alt="Advisor sitting with a smiling couple over chai"
+                src="/images/lively/indian-contact-chai.jpg"
+                alt="Friendly Indian advisor chatting with a smiling Indian couple over cups of masala chai"
                 fill
                 sizes="(min-width: 768px) 36vw, 95vw"
-                className="photo object-cover object-[50%_42%]"
+                className="photo object-cover object-center"
               />
             </div>
           </div>
@@ -169,7 +169,7 @@ export function Contact() {
       className="relative overflow-hidden bg-gradient-to-br from-[#005099] via-[#044583] to-[#043871] pt-[72px] text-white"
     >
       <ParallaxImage
-        src="/images/lively/hero-advisor-couple.jpg"
+        src="/images/lively/indian-contact-chai.jpg"
         alt=""
         sizes="100vw"
         strength={12}

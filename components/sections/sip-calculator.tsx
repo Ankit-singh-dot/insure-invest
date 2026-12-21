@@ -7,13 +7,14 @@ import { ButtonLink } from "@/components/ui/button";
 import { SectionLabel } from "@/components/ui/section-label";
 import { cn } from "@/lib/utils";
 
-type Mode = "sip" | "goal" | "lumpsum" | "cover";
+type Mode = "sip" | "goal" | "lumpsum" | "health" | "cover";
 
 const modes: { id: Mode; label: string }[] = [
   { id: "sip", label: "SIP Calculator" },
   { id: "goal", label: "Goal Planner" },
   { id: "lumpsum", label: "Lumpsum" },
-  { id: "cover", label: "Life Cover Check" },
+  { id: "health", label: "Health Cover" },
+  { id: "cover", label: "Life Cover" },
 ];
 
 function formatInr(amount: number) {
@@ -139,6 +140,12 @@ export function SipCalculator({
   const [existingCover, setExistingCover] = useState(1000000);
   const [liabilities, setLiabilities] = useState(1500000);
 
+  // Health cover inputs
+  const [familyMembers, setFamilyMembers] = useState(4);
+  const [seniorParents, setSeniorParents] = useState(0);
+  const [metroCity, setMetroCity] = useState(true);
+  const [existingHealthCover, setExistingHealthCover] = useState(500000);
+
   const [hoveredYear, setHoveredYear] = useState<number | null>(null);
 
   const sipResult = useMemo(() => {
@@ -231,6 +238,22 @@ export function SipCalculator({
     };
   }, [annualIncome, existingCover, liabilities]);
 
+  const healthResult = useMemo(() => {
+    const baseNeed = metroCity ? 1000000 : 700000;
+    const perMember = metroCity ? 250000 : 150000;
+    const parentAdd = seniorParents * (metroCity ? 500000 : 300000);
+    const rawTotal =
+      baseNeed + Math.max(0, familyMembers - 1) * perMember + parentAdd;
+    // Round up cleanly to nearest ₹5 Lakh
+    const recommended = Math.ceil(rawTotal / 500000) * 500000;
+    const superTopUpGap = Math.max(0, recommended - existingHealthCover);
+    return {
+      recommended,
+      existing: existingHealthCover,
+      superTopUpGap,
+    };
+  }, [familyMembers, seniorParents, metroCity, existingHealthCover]);
+
   // Sample up to 12 evenly spaced bars so the chart remains legible for 25-35 yr horizons
   const chartBars = useMemo(() => {
     const activeSeries =
@@ -266,6 +289,9 @@ export function SipCalculator({
     if (mode === "lumpsum") {
       return `Hello Insure & Invest, I'd like to explore investing ${formatInrShort(lumpsumAmount)} for ${lumpsumYears} years.`;
     }
+    if (mode === "health") {
+      return `Hello Insure & Invest, I checked our family's health insurance estimate (${familyMembers} members${seniorParents > 0 ? ` + ${seniorParents} senior parents` : ""}, suggested cover ${formatInrShort(healthResult.recommended)}, existing ${formatInrShort(healthResult.existing)}). I'd like to review health & super top-up plans.`;
+    }
     return `Hello Insure & Invest, I checked my family's life cover estimate (recommended ${formatInrShort(coverResult.recommended)}, current ${formatInrShort(coverResult.existing)}). I'd like an insurance review.`;
   }, [
     mode,
@@ -279,6 +305,10 @@ export function SipCalculator({
     goalResult.requiredSip,
     lumpsumAmount,
     lumpsumYears,
+    familyMembers,
+    seniorParents,
+    healthResult.recommended,
+    healthResult.existing,
     coverResult.recommended,
     coverResult.existing,
   ]);
@@ -291,13 +321,20 @@ export function SipCalculator({
         : lumpsumResult;
 
   const investedRatio =
-    mode === "cover"
-      ? coverResult.recommended > 0
-        ? Math.min(100, Math.round((coverResult.existing / coverResult.recommended) * 100))
+    mode === "health"
+      ? healthResult.recommended > 0
+        ? Math.min(
+            100,
+            Math.round((healthResult.existing / healthResult.recommended) * 100),
+          )
         : 100
-      : summary.total > 0
-        ? Math.min(100, Math.round((summary.invested / summary.total) * 100))
-        : 100;
+      : mode === "cover"
+        ? coverResult.recommended > 0
+          ? Math.min(100, Math.round((coverResult.existing / coverResult.recommended) * 100))
+          : 100
+        : summary.total > 0
+          ? Math.min(100, Math.round((summary.invested / summary.total) * 100))
+          : 100;
 
   return (
     <section
@@ -503,6 +540,70 @@ export function SipCalculator({
             </>
           )}
 
+          {mode === "health" && (
+            <>
+              <NumberField
+                id="health-members"
+                label="Family members to cover"
+                value={familyMembers}
+                min={1}
+                max={6}
+                step={1}
+                onChange={setFamilyMembers}
+                presets={[1, 2, 3, 4]}
+                formatPreset={(v) => `${v} ${v === 1 ? "person" : "people"}`}
+              />
+              <NumberField
+                id="health-parents"
+                label="Senior parents (60+)"
+                value={seniorParents}
+                min={0}
+                max={2}
+                step={1}
+                onChange={setSeniorParents}
+                presets={[0, 1, 2]}
+                formatPreset={(v) => (v === 0 ? "None" : `${v}`)}
+              />
+              <div className="space-y-2.5">
+                <p className="text-[14px] font-medium text-ink">
+                  City / hospital tier
+                </p>
+                <div className="flex gap-2">
+                  {[
+                    { label: "Metro / Tier-1", metro: true },
+                    { label: "Tier-2 / Other", metro: false },
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => setMetroCity(opt.metro)}
+                      className={cn(
+                        "flex-1 rounded-[6px] border px-3 py-2 text-[13px] transition-colors",
+                        metroCity === opt.metro
+                          ? "border-navy bg-navy-soft/70 font-medium text-navy"
+                          : "border-rule bg-paper text-muted hover:border-navy/40 hover:text-ink",
+                      )}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <NumberField
+                id="health-existing"
+                label="Existing base health cover"
+                value={existingHealthCover}
+                min={0}
+                max={5000000}
+                step={100000}
+                prefix="₹"
+                onChange={setExistingHealthCover}
+                presets={[0, 300000, 500000, 1000000]}
+                formatPreset={(v) => (v === 0 ? "None" : formatInrShort(v))}
+              />
+            </>
+          )}
+
           {mode === "cover" && (
             <>
               <NumberField
@@ -547,7 +648,7 @@ export function SipCalculator({
 
         {/* Results & chart panel */}
         <div className="flex flex-col justify-between p-6 md:p-9 lg:col-span-7">
-          {mode !== "cover" ? (
+          {mode !== "cover" && mode !== "health" ? (
             <>
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-6">
@@ -673,6 +774,61 @@ export function SipCalculator({
                 </div>
               </div>
             </>
+          ) : mode === "health" ? (
+            <div className="space-y-6">
+              <div className="border-b border-rule pb-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                  Suggested total hospitalisation cover
+                </p>
+                <p className="serif mt-2 text-[clamp(2.2rem,4.5vw,3.4rem)] leading-none tracking-[-0.03em] tabular-nums text-ink">
+                  {formatInr(healthResult.recommended)}
+                </p>
+                <p className="mt-1.5 text-[13.5px] text-navy">
+                  {formatInrShort(healthResult.recommended)} family protection benchmark
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-[6px] border border-rule bg-paper p-5">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                    Your existing base policy
+                  </p>
+                  <p className="serif mt-2 text-2xl tabular-nums text-ink">
+                    {formatInrShort(healthResult.existing)}
+                  </p>
+                </div>
+                <div className="rounded-[6px] border border-rule bg-paper p-5">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                    Suggested Super Top-Up
+                  </p>
+                  <p
+                    className={cn(
+                      "serif mt-2 text-2xl tabular-nums",
+                      healthResult.superTopUpGap > 0 ? "text-navy" : "text-leaf",
+                    )}
+                  >
+                    {healthResult.superTopUpGap > 0
+                      ? formatInrShort(healthResult.superTopUpGap)
+                      : "Adequate"}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex h-3 overflow-hidden rounded-full bg-navy-soft">
+                  <div
+                    className="h-full bg-navy transition-all duration-300"
+                    style={{ width: `${investedRatio}%` }}
+                  />
+                </div>
+                <p className="mt-2.5 text-[13px] text-muted">
+                  Your current base policy covers {investedRatio}% of the
+                  suggested medical buffer. Pairing your base cover with a{" "}
+                  <strong>Super Top-Up policy</strong> keeps premiums low while
+                  protecting your savings from major hospital bills.
+                </p>
+              </div>
+            </div>
           ) : (
             <div className="space-y-6">
               <div className="border-b border-rule pb-6">

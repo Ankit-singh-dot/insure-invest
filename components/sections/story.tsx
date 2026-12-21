@@ -103,8 +103,8 @@ export function Story() {
             <div className="group overflow-hidden rounded-[6px] bg-paper">
               <div className="relative aspect-[3/4] overflow-hidden">
                 <Image
-                  src="/images/lively/journey-save.jpg"
-                  alt="Warm sunlit desk with savings notebook, rupee notes and chai"
+                  src="/images/web/coin-five.jpg"
+                  alt="1998 Indian five rupee coin resting on currency notes"
                   fill
                   sizes="22vw"
                   className="photo photo-warm object-cover group-hover:scale-105"
@@ -118,8 +118,8 @@ export function Story() {
       {/* Warm full-colour interlude */}
       <div className="relative my-16 md:my-24">
         <ParallaxImage
-          src="/images/krakenimages-Y5bvRlcCx8k-unsplash.jpg"
-          alt="Team members stacking hands together in bright sunlight"
+          src="/images/lively/team-collaboration.jpg"
+          alt="Indian advisory team working warmly together around a sunlit table"
           sizes="100vw"
           strength={14}
           className="h-[54svh] min-h-[360px] w-full"
@@ -145,8 +145,8 @@ export function Story() {
             <div className="group overflow-hidden rounded-[6px] bg-paper">
               <div className="relative aspect-[3/4] overflow-hidden">
                 <Image
-                  src="/images/lively/team-collaboration.jpg"
-                  alt="Smiling advisory team working together around a sunlit table"
+                  src="/images/lively/indian-annual-checkup.jpg"
+                  alt="Indian advisor smiling with a couple reviewing financial folders at home"
                   fill
                   sizes="22vw"
                   className="photo photo-warm object-cover group-hover:scale-105"

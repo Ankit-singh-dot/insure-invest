@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
+  insurancePillars,
   offerDetails,
   offers,
   services,
@@ -15,10 +16,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const serviceTabs: { id: ServiceCategory; label: string }[] = [
-  { id: "all", label: "All (8)" },
+  { id: "all", label: "All (10)" },
+  { id: "protection", label: "Insurance & Cover" },
   { id: "foundation", label: "Clarity & Basics" },
   { id: "growth", label: "Schemes & Growth" },
-  { id: "care", label: "Ongoing Care" },
+  { id: "care", label: "Claims & Care" },
 ];
 
 export function Services() {
@@ -140,6 +142,75 @@ export function Services() {
   );
 }
 
+export function InsuranceSolutions() {
+  return (
+    <section
+      id="insurance"
+      className="border-t border-rule bg-gradient-to-br from-[#005099] via-[#044583] to-[#043871] py-16 text-white md:py-24"
+    >
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <SectionLabel tone="light">Insure first</SectionLabel>
+            <h2 className="serif mt-5 text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.02] tracking-[-0.03em] text-white">
+              Health, life &amp; general cover —{" "}
+              <span className="italic text-navy-soft">before anything else.</span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/80">
+              One hospitalisation or unexpected loss shouldn&apos;t undo years of
+              saving. Since 1999, we&apos;ve helped families build rock-solid health,
+              term life, and general insurance protection with active claims support.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/calculators" variant="light" arrow>
+              Check health &amp; life cover
+            </ButtonLink>
+            <ButtonLink
+              href="/contact"
+              variant="outline"
+              className="border-white/35 text-white hover:border-white hover:bg-white hover:text-navy"
+            >
+              Audit my policies
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {insurancePillars.map((item, i) => (
+            <Reveal
+              key={item.title}
+              delay={i * 0.06}
+              className="group flex flex-col overflow-hidden rounded-[8px] border border-white/15 bg-[#043871]/65"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#043871]">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 95vw"
+                  className="photo photo-warm object-cover object-[50%_25%] transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5 md:p-6">
+                <h3 className="serif text-[1.45rem] leading-tight tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-navy-soft">
+                  {item.subtitle}
+                </p>
+                <p className="mt-3 text-[14px] leading-relaxed text-white/80">
+                  {item.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomeOfferings() {
   return (
     <section className="bg-paper-2 py-16 md:py-24">
@@ -156,8 +227,8 @@ export function HomeOfferings() {
             <ButtonLink href="/services" variant="outline" arrow>
               All services &amp; offers
             </ButtonLink>
-            <ButtonLink href="#calculator" variant="primary">
-              SIP calculator
+            <ButtonLink href="/calculators" variant="primary" arrow>
+              Calculators
             </ButtonLink>
           </div>
         </div>

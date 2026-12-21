@@ -38,32 +38,32 @@ function SealBadge() {
 
 const heroMoments = [
   {
-    label: "Family Security",
-    sub: "Health & life cover",
+    label: "Health & Super Top-Up",
+    sub: "Hospital cover without traps",
+    src: "/images/lively/hero-family-home.jpg",
+    alt: "Multi-generational Indian family smiling at home",
+    href: "/services#insurance",
+  },
+  {
+    label: "Term & Life Cover",
+    sub: "Protecting family income",
     src: "/images/lively/journey-protect.jpg",
     alt: "Indian parents lifting their happy young child in sunlit greenery",
-    href: "/services",
+    href: "/services#insurance",
   },
   {
-    label: "Purposeful Saving",
-    sub: "Every rupee has a goal",
-    src: "/images/lively/journey-save.jpg",
-    alt: "Hands placing rupee notes and coins beside a notebook and chai",
-    href: "/services",
-  },
-  {
-    label: "Steady Compounding",
-    sub: "Reviewed as life grows",
+    label: "Steady SIP Investing",
+    sub: "Goal-based compounding",
     src: "/images/lively/journey-grow.jpg",
     alt: "Thriving green plants in warm golden-hour sunlight",
-    href: "/services",
+    href: "/calculators",
   },
   {
-    label: "Early Freedom",
+    label: "Tax & Early Freedom",
     sub: "Retire on your terms",
     src: "/images/lively/journey-freedom.jpg",
     alt: "Smiling couple enjoying morning tea overlooking coastal palms",
-    href: "/story",
+    href: "/services",
   },
 ];
 
@@ -89,9 +89,9 @@ export function Hero() {
 
             <Reveal delay={0.3}>
               <p className="mt-7 max-w-lg text-[17px] leading-relaxed text-ink/80 md:text-[18px]">
-                At Insure and Invest, we help families achieve their dreams and
-                gain financial freedom, by making insurance and investment
-                decisions simple, transparent and stress-free.
+                At Insure and Invest, we help families protect what matters most
+                and grow their wealth — making health insurance, life cover, and
+                investment decisions simple, transparent and stress-free.
               </p>
             </Reveal>
 
@@ -100,12 +100,12 @@ export function Hero() {
                 Book a free portfolio review
               </ButtonLink>
               <ButtonLink
-                href="/story"
+                href="/services#insurance"
                 variant="outline"
                 size="lg"
                 className="max-sm:w-full"
               >
-                Our story
+                Insurance &amp; services
               </ButtonLink>
             </Reveal>
 
@@ -121,18 +121,18 @@ export function Hero() {
                 </div>
                 <div className="border-l border-rule pl-4">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                    Families
+                    Insurance book
                   </dt>
                   <dd className="serif mt-1 text-2xl tracking-tight text-ink sm:text-3xl">
-                    350<span className="text-navy">+</span>
+                    ₹2 <span className="text-navy">Cr+</span>
                   </dd>
                 </div>
                 <div className="border-l border-rule pl-4">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                    Since
+                    Families
                   </dt>
                   <dd className="serif mt-1 text-2xl tracking-tight text-ink sm:text-3xl">
-                    1999
+                    350<span className="text-navy">+</span>
                   </dd>
                 </div>
               </dl>

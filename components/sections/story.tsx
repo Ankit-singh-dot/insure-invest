@@ -158,21 +158,38 @@ export function Story() {
           <div className="order-2 lg:col-span-5">
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                Chapter II
+                Chapter II · The second generation
               </p>
-              <p className="serif mt-2 text-[clamp(2.3rem,5vw,4.3rem)] leading-[0.96] tracking-[-0.035em] text-ink">
-                The second <span className="italic text-navy">generation</span>
+              <p className="serif mt-2 text-[clamp(2rem,4vw,3.4rem)] leading-[0.98] tracking-[-0.03em] text-ink">
+                Carrying Forward a Legacy,{" "}
+                <span className="italic text-navy">Building Futures.</span>
               </p>
             </Reveal>
-            <Reveal delay={0.1} className="mt-6 space-y-4 text-[16px] leading-relaxed text-ink/80">
+            <Reveal delay={0.1} className="mt-6 space-y-4 text-[15.5px] leading-relaxed text-ink/80">
               <p>
-                The same mission inspired Mr. Dhairya Vora to leave a stable job
-                of eight years and join his father on the journey.
+                Being part of Insure and Invest is more than just being part of
+                a family business; it is about carrying forward a legacy built
+                on trust, relationships and a commitment to securing
+                people&apos;s financial futures.
               </p>
               <p>
-                Witnessing people in the field working long hours without breaks,
-                often struggling financially, he felt a strong desire to make a
-                difference.
+                Founded by my father in 1999, the business has always focused on
+                helping individuals and families make informed financial
+                decisions. My journey began in Event Management, but watching my
+                father transform lives through his financial guidance inspired
+                me to take a different path. Four years ago, I joined him,
+                bringing fresh perspectives while learning from his years of
+                experience.
+              </p>
+              <p>
+                As a second-generation member of the business, I am proud to
+                continue this journey alongside him. My vision is to make
+                financial planning more personal, approachable and meaningful.
+              </p>
+              <p>
+                At Insure and Invest, we believe in more than just managing
+                money. We believe in protecting dreams, creating opportunities
+                and building a financially secure tomorrow.
               </p>
             </Reveal>
           </div>

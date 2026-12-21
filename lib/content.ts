@@ -4,6 +4,7 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "Story & Values", href: "/story" },
   { label: "Services", href: "/services" },
+  { label: "Calculators", href: "/calculators" },
   { label: "Recognition", href: "/recognition" },
   { label: "Contact", href: "/contact" },
 ];
@@ -42,7 +43,7 @@ export const values = [
   },
 ];
 
-export type ServiceCategory = "all" | "foundation" | "growth" | "care";
+export type ServiceCategory = "all" | "protection" | "foundation" | "growth" | "care";
 
 export const services: {
   title: string;
@@ -51,61 +52,106 @@ export const services: {
   image: string;
   alt: string;
 }[] = [
+    {
+      title: "Health & Mediclaim Insurance",
+      body: "Family floater, senior citizen plans, and super top-up cover chosen without hidden room-rent or co-pay traps.",
+      category: "protection",
+      image: "/images/lively/hero-family-home.jpg",
+      alt: "Multi-generational Indian family smiling together at home",
+    },
+    {
+      title: "Term & Life Insurance",
+      body: "Pure term protection and life policies sized around your family's income, loans, and long-term goals.",
+      category: "protection",
+      image: "/images/lively/journey-protect.jpg",
+      alt: "Indian parents lifting their happy young daughter outdoors",
+    },
+    {
+      title: "Financial planning, explained",
+      body: "Educate the need to undertake financial planning.",
+      category: "foundation",
+      image: "/images/lively/offer-workshop.jpg",
+      alt: "Financial education workshop in a bright room",
+    },
+    {
+      title: "Clarity on your goals",
+      body: "Assist in understanding financial goals.",
+      category: "foundation",
+      image: "/images/lively/values-joyful-friends.jpg",
+      alt: "Friends chatting happily at a sunlit café",
+    },
+    {
+      title: "Risk profiling",
+      body: "Help to evaluate your financial risk profile.",
+      category: "foundation",
+      image: "/images/lively/hero-advisor-couple.jpg",
+      alt: "Advisor walking a couple through their risk profile",
+    },
+    {
+      title: "Scheme selection",
+      body: "Assist in the selection and understanding of schemes.",
+      category: "growth",
+      image: "/images/lively/journey-plan.jpg",
+      alt: "Advisor and client comparing schemes on a tablet",
+    },
+    {
+      title: "Execution, renewals & claims",
+      body: "Support in day-to-day operations, policy renewals, and claims processing.",
+      category: "care",
+      image: "/images/lively/team-collaboration.jpg",
+      alt: "Advisory team coordinating operations around a wooden table",
+    },
+    {
+      title: "Financial concepts",
+      body: "Help to understand financial concepts.",
+      category: "foundation",
+      image: "/images/web/conversation.jpg",
+      alt: "People discussing financial concepts over coffee",
+    },
+    {
+      title: "Regular updates",
+      body: "Share regular information updates about current affairs.",
+      category: "care",
+      image: "/images/lively/offer-tax-strategy.jpg",
+      alt: "Client reading updates calmly at a sunny desk",
+    },
+    {
+      title: "Review & rebalancing",
+      body: "Support with portfolio review and rebalancing.",
+      category: "growth",
+      image: "/images/lively/offer-portfolio-review.jpg",
+      alt: "Portfolio review workspace with laptop and coffee cups",
+    },
+  ];
+
+export const insurancePillars = [
   {
-    title: "Financial planning, explained",
-    body: "Educate the need to undertake financial planning.",
-    category: "foundation",
-    image: "/images/lively/offer-workshop.jpg",
-    alt: "Financial education workshop in a bright room",
-  },
-  {
-    title: "Clarity on your goals",
-    body: "Assist in understanding financial goals.",
-    category: "foundation",
+    title: "Health & Family Floater",
+    subtitle: "Hospitalisation cover without fine-print surprises",
+    body: "Cashless health plans for individuals, young families, and senior parents — vetted for room-rent limits, waiting periods, and restoration benefits.",
     image: "/images/lively/hero-family-home.jpg",
-    alt: "Happy multi-generational Indian family at home",
+    alt: "Multi-generational Indian family protected and smiling at home",
   },
   {
-    title: "Risk profiling",
-    body: "Help to evaluate your financial risk profile.",
-    category: "foundation",
+    title: "Super Top-Up Policies",
+    subtitle: "High medical cover at a fraction of base cost",
+    body: "Upgrade a ₹5 L corporate or personal policy to ₹25 L–₹50 L+ protection so one major hospital bill never forces you to break your investments.",
+    image: "/images/social/yt-SX_pJL1Fb1Q.jpg",
+    alt: "Super top-up and base health insurance policy explainer",
+  },
+  {
+    title: "Term & Life Insurance",
+    subtitle: "Your family's lifestyle and dreams, secured",
+    body: "Pure term life cover sized around your income, home loan, and children's milestones — reviewed honestly so you are neither under-insured nor over-sold.",
     image: "/images/lively/journey-protect.jpg",
-    alt: "Parents lifting their smiling child outdoors",
+    alt: "Parents lifting their smiling child outdoors in golden sunlight",
   },
   {
-    title: "Scheme selection",
-    body: "Assist in the selection and understanding of schemes.",
-    category: "growth",
-    image: "/images/lively/journey-plan.jpg",
-    alt: "Advisor and client comparing schemes on a tablet",
-  },
-  {
-    title: "Execution & operations",
-    body: "Support in execution and day-to-day operations.",
-    category: "care",
+    title: "General Insurance & Claims Care",
+    subtitle: "Motor, travel, home cover & hands-on claim support",
+    body: "Comprehensive general insurance plus our operations team helping you track renewals, paperwork, and claims whenever your family needs support.",
     image: "/images/lively/team-collaboration.jpg",
-    alt: "Advisory team coordinating operations around a wooden table",
-  },
-  {
-    title: "Financial concepts",
-    body: "Help to understand financial concepts.",
-    category: "foundation",
-    image: "/images/lively/values-joyful-friends.jpg",
-    alt: "Friends chatting happily at a sunlit café",
-  },
-  {
-    title: "Regular updates",
-    body: "Share regular information updates about current affairs.",
-    category: "care",
-    image: "/images/web/conversation.jpg",
-    alt: "People discussing updates over coffee",
-  },
-  {
-    title: "Review & rebalancing",
-    body: "Support with portfolio review and rebalancing.",
-    category: "growth",
-    image: "/images/lively/offer-portfolio-review.jpg",
-    alt: "Portfolio review workspace with laptop and coffee cups",
+    alt: "Operations and customer service team supporting client claims and renewals",
   },
 ];
 
@@ -236,14 +282,14 @@ export const team = [
 
 export const contacts = [
   {
-    name: "Dhairya Vora",
-    role: "Co-Founder & Business Head",
-    phones: ["9619066722", "8779385516"],
-  },
-  {
     name: "Chetan Vora",
     role: "Founder & CEO",
     phones: ["9820595586", "9082234635"],
+  },
+  {
+    name: "Dhairya Vora",
+    role: "Co-Founder & Business Head",
+    phones: ["9619066722", "8779385516"],
   },
 ];
 
@@ -336,35 +382,35 @@ export const socials: {
   href: string;
   blurb: string;
 }[] = [
-  {
-    key: "instagram",
-    label: "Instagram",
-    handle: "@insureandinvest5",
-    href: links.instagram,
-    blurb: "Bite-sized money lessons, reels and client moments.",
-  },
-  {
-    key: "youtube",
-    label: "YouTube",
-    handle: "@insureinvest4461",
-    href: links.youtube,
-    blurb: "Plain-language explainers on insurance, mutual funds and tax.",
-  },
-  {
-    key: "facebook",
-    label: "Facebook",
-    handle: "Insure & Invest",
-    href: links.facebook,
-    blurb: "Updates, workshops and webinars for our community.",
-  },
-  {
-    key: "website",
-    label: "Website",
-    handle: "insureandinvest.in",
-    href: links.website,
-    blurb: "Everything about us, in one place.",
-  },
-];
+    {
+      key: "instagram",
+      label: "Instagram",
+      handle: "@insureandinvest5",
+      href: links.instagram,
+      blurb: "Bite-sized money lessons, reels and client moments.",
+    },
+    {
+      key: "youtube",
+      label: "YouTube",
+      handle: "@insureinvest4461",
+      href: links.youtube,
+      blurb: "Plain-language explainers on insurance, mutual funds and tax.",
+    },
+    {
+      key: "facebook",
+      label: "Facebook",
+      handle: "Insure & Invest",
+      href: links.facebook,
+      blurb: "Updates, workshops and webinars for our community.",
+    },
+    {
+      key: "website",
+      label: "Website",
+      handle: "insureandinvest.in",
+      href: links.website,
+      blurb: "Everything about us, in one place.",
+    },
+  ];
 
 export const journey = [
   {

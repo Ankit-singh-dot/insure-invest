@@ -73,7 +73,7 @@ export function About() {
         </div>
       </div>
 
-      {/* Merged Numbers + 2027 Mission Progress + Visuals */}
+      {/* Merged Numbers + 2030 Mission Progress + Visuals */}
       <div className="mt-16 grid grid-cols-1 gap-10 md:mt-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal>
@@ -81,8 +81,8 @@ export function About() {
               Where we <span className="italic text-navy">stand</span> today
             </h2>
             <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-muted">
-              Twenty-six years of steady, relationship-led work — growing from
-              one family in 1999 toward 1,000+ families by 2027.
+              Twenty-eight years of steady, relationship-led work — growing from
+              one family in 1999 toward 1,000+ families by 2030.
             </p>
           </Reveal>
 
@@ -118,7 +118,7 @@ export function About() {
               </div>
               <div className="text-right">
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
-                  Goal by 2027
+                  Goal by 2030
                 </p>
                 <p className="serif mt-1 text-3xl tracking-tight text-navy/60 sm:text-4xl">
                   1,000+

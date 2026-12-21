@@ -9,7 +9,7 @@ export const nav = [
 ];
 
 export const stats = [
-  { value: 26, suffix: "+", label: "Years in the business" },
+  { value: 28, suffix: "+", label: "Years in the business" },
   { value: 30, prefix: "₹", suffix: " Cr+", label: "Assets under management" },
   { value: 2, prefix: "₹", suffix: " Cr+", label: "Insurance book" },
   { value: 350, suffix: "+", label: "Happy families" },
@@ -154,8 +154,8 @@ export const offerDetails = [
 export const mission = [
   "We make insurance and investment decisions simple and stress-free for our clients.",
   "Our goal is to provide personalized financial solutions that fit each client's needs, goals and risk appetite.",
-  "We are committed to helping 300+ clients secure their future and grow their wealth with confidence.",
-  "By 2027, we aim to serve 1000+ clients, making insurance and investment planning seamless and hassle-free.",
+  "We are committed to helping 350+ clients secure their future and grow their wealth with confidence.",
+  "By 2030, we aim to serve 1000+ clients, making insurance and investment planning seamless and hassle-free.",
 ];
 
 export const awards = [

@@ -14,9 +14,17 @@ function initials(name: string) {
     .join("");
 }
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({
+  review,
+  className = "",
+}: {
+  review: Review;
+  className?: string;
+}) {
   return (
-    <article className="group flex flex-col justify-between rounded-[8px] border border-rule bg-paper p-6 transition-colors duration-300 hover:border-navy/45 hover:bg-white">
+    <article
+      className={`group flex flex-col justify-between rounded-[8px] border border-rule bg-paper p-6 transition-colors duration-300 hover:border-navy/45 hover:bg-white ${className}`}
+    >
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="flex gap-0.5 text-[#e5a93b]" aria-label="5 out of 5 stars">
@@ -61,11 +69,13 @@ function MarqueeColumn({
   items,
   direction,
   duration,
+  cardClassName = "",
   className = "",
 }: {
   items: Review[];
   direction: "up" | "down";
   duration: string;
+  cardClassName?: string;
   className?: string;
 }) {
   const trackClass =
@@ -74,27 +84,30 @@ function MarqueeColumn({
   return (
     <div className={`testimonial-col relative h-full overflow-hidden ${className}`}>
       <div
-        className={trackClass}
-        style={{ "--duration": duration } as CSSProperties}
+        className={`${trackClass} flex flex-col gap-4 py-4`}
+        style={
+          {
+            "--duration": duration,
+            "--viewport-h": "440px",
+          } as CSSProperties
+        }
       >
-        <div className="flex flex-col gap-4 pb-4">
-          {items.map((review) => (
-            <ReviewCard key={`a-${review.name}`} review={review} />
-          ))}
-        </div>
-        <div aria-hidden className="flex flex-col gap-4 pb-4">
-          {items.map((review) => (
-            <ReviewCard key={`b-${review.name}`} review={review} />
-          ))}
-        </div>
+        {items.map((review) => (
+          <ReviewCard
+            key={review.name}
+            review={review}
+            className={cardClassName}
+          />
+        ))}
       </div>
     </div>
   );
 }
 
+// Each of the 8 unique Google reviews appears exactly once (no duplicates).
 const col1: Review[] = [testimonials[0], testimonials[3], testimonials[6]];
 const col2: Review[] = [testimonials[1], testimonials[4], testimonials[7]];
-const col3: Review[] = [testimonials[2], testimonials[5], testimonials[0]];
+const col3: Review[] = [testimonials[2], testimonials[5]];
 
 export function Testimonials() {
   return (
@@ -148,14 +161,15 @@ export function Testimonials() {
           </Reveal>
         </div>
 
-        {/* Desktop & Tablet: 3 columns (up / down / up) with independent pause-on-hover */}
-        <div className="mt-10 hidden h-[640px] grid-cols-2 gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)] md:grid lg:h-[680px] lg:grid-cols-3">
-          <MarqueeColumn items={col1} direction="up" duration="30s" />
-          <MarqueeColumn items={col2} direction="down" duration="34s" />
+        {/* Desktop & Tablet: 3 columns (up / down / up) with zero duplicates & pause-on-hover */}
+        <div className="mt-10 hidden h-[440px] grid-cols-2 gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)] md:grid lg:grid-cols-3">
+          <MarqueeColumn items={col1} direction="up" duration="15s" />
+          <MarqueeColumn items={col2} direction="down" duration="17s" />
           <MarqueeColumn
             items={col3}
             direction="up"
-            duration="28s"
+            duration="14s"
+            cardClassName="min-h-[260px]"
             className="hidden lg:block"
           />
         </div>

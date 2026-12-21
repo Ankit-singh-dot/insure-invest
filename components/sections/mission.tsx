@@ -103,28 +103,28 @@ export function Team() {
         <div className="lg:col-span-5">
           <div className="grid grid-cols-12 gap-3">
             <ParallaxImage
-              src="/images/lively/team-collaboration.jpg"
-              alt="Smiling Indian financial advisory team collaborating warmly around a sunlit table"
+              src="/images/lively/indian-claims-team.jpg"
+              alt="Smiling Indian financial advisory team helping a client at a sunlit wooden table"
               sizes="(min-width: 1024px) 38vw, 100vw"
               strength={8}
               className="col-span-12 aspect-[4/3] rounded-[8px] bg-paper-2"
             />
             <div className="group relative col-span-7 aspect-[16/10] overflow-hidden rounded-[8px] bg-paper-2">
               <Image
-                src="/images/people7.jpg"
-                alt="Team members working together on laptops"
+                src="/images/lively/team-collaboration.jpg"
+                alt="Indian team members collaborating warmly around laptops"
                 fill
                 sizes="(min-width: 1024px) 24vw, 60vw"
-                className="photo photo-warm object-cover group-hover:scale-105"
+                className="photo photo-warm object-cover object-[50%_25%] group-hover:scale-105"
               />
             </div>
             <div className="group relative col-span-5 aspect-[16/10] overflow-hidden rounded-[8px] bg-paper-2">
               <Image
-                src="/images/web/team-office.jpg"
-                alt="Advisory team working around a bright office table"
+                src="/images/lively/indian-annual-checkup.jpg"
+                alt="Indian advisor reviewing folders with clients"
                 fill
                 sizes="(min-width: 1024px) 16vw, 40vw"
-                className="photo photo-warm object-cover group-hover:scale-105"
+                className="photo photo-warm object-cover object-[50%_25%] group-hover:scale-105"
               />
             </div>
           </div>

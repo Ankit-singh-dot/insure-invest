@@ -1,7 +1,6 @@
 import { Hero } from "@/components/sections/hero";
 import { About, Marquee } from "@/components/sections/about";
-import { HomeOfferings } from "@/components/sections/services";
-import { SipCalculator } from "@/components/sections/sip-calculator";
+import { HomeOfferings, InsuranceSolutions } from "@/components/sections/services";
 import { Journey } from "@/components/sections/journey";
 import { Social } from "@/components/sections/social";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -13,8 +12,8 @@ export default function Home() {
       <Hero />
       <Marquee />
       <About />
+      <InsuranceSolutions />
       <HomeOfferings />
-      <SipCalculator />
       <Journey />
       <Social />
       <Testimonials />

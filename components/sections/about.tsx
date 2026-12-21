@@ -47,8 +47,8 @@ export function About() {
           <div className="mt-6 hidden overflow-hidden rounded-[8px] lg:block">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-paper-2">
               <Image
-                src="/images/lively/values-joyful-friends.jpg"
-                alt="Three joyful friends smiling together over coffee outdoors"
+                src="/images/lively/indian-couple-goals.jpg"
+                alt="Smiling young Indian couple planning home and life goals on a sunlit balcony"
                 fill
                 sizes="22vw"
                 className="photo object-cover"
@@ -88,8 +88,8 @@ export function About() {
 
           <div className="mt-6 grid grid-cols-12 gap-3">
             <ParallaxImage
-              src="/images/web/coins-notes-gold.jpg"
-              alt="Rupee notes fanned beside a spread of gold coins"
+              src="/images/gst3.jpg"
+              alt="Indian rupee notes and coins arranged together"
               sizes="(min-width: 1024px) 24vw, 60vw"
               strength={8}
               className="col-span-7 aspect-[4/3] rounded-[8px]"

@@ -108,7 +108,7 @@ export function About() {
           <Reveal className="mt-6 rounded-[8px] border border-rule bg-card p-6">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+                <p className="text-[13px] font-medium text-muted">
                   Families served today
                 </p>
                 <p className="serif mt-1 text-3xl tracking-tight text-ink sm:text-4xl">
@@ -117,7 +117,7 @@ export function About() {
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+                <p className="text-[13px] font-medium text-muted">
                   Goal by 2030
                 </p>
                 <p className="serif mt-1 text-3xl tracking-tight text-navy/60 sm:text-4xl">
@@ -149,7 +149,7 @@ export function About() {
                   i % 2 === 0 ? "pr-4 md:pr-8" : "border-l pl-5 md:pl-8",
                 ].join(" ")}
               >
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                <dt className="text-[13px] font-medium text-muted">
                   {s.label}
                 </dt>
                 <dd className="serif mt-3 text-[clamp(2rem,4.4vw,3.9rem)] leading-none tracking-[-0.03em] text-ink">

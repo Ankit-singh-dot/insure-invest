@@ -35,7 +35,7 @@ export function ContactDock() {
   }, [pathname]);
 
   const message = encodeURIComponent(
-    "Hello Insure & Invest, I'd like to book a free portfolio review.",
+    "Hello Insure and Invest, I'd like to book a free portfolio review.",
   );
 
   return (

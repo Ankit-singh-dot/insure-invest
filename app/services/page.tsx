@@ -3,7 +3,7 @@ import { InsuranceSolutions, Offers, Services } from "@/components/sections/serv
 import { ContactBanner } from "@/components/sections/contact";
 
 export const metadata: Metadata = {
-  title: "Insurance & Services | Insure & Invest",
+  title: "Insurance & Services | Insure and Invest",
   description:
     "Health insurance, super top-up cover, term & life insurance, portfolio review, and tax planning tailored for your family.",
 };

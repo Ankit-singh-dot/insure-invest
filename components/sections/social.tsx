@@ -61,11 +61,11 @@ export function Social() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#043871]/95 via-[#043871]/35 to-[#043871]/55" />
 
               <div className="relative flex items-center justify-between gap-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] backdrop-blur-sm">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-sm">
                   <YoutubeIcon className="size-4 text-[#ff3d3d]" />
                   YouTube · @insureinvest4461
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/85">
+                <span className="text-[12.5px] font-medium text-white/85">
                   {featuredVideo.topic}
                 </span>
               </div>
@@ -112,7 +112,7 @@ export function Social() {
                     <p className="text-[13.5px] font-medium leading-snug text-ink group-hover:text-navy">
                       {v.title}
                     </p>
-                    <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    <p className="mt-1.5 text-[12px] font-medium text-navy/80">
                       {v.topic}
                     </p>
                   </div>
@@ -132,7 +132,7 @@ export function Social() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-medium text-ink">insureandinvest5</p>
-                  <p className="truncate text-[12.5px] text-muted">Insure &amp; Invest · Instagram</p>
+                  <p className="truncate text-[12.5px] text-muted">Insure and Invest · Instagram</p>
                 </div>
                 <a
                   href={links.instagram}
@@ -199,7 +199,7 @@ export function Social() {
                 </div>
                 <div className="mt-6">
                   <p className="serif text-xl tracking-tight sm:text-2xl">{s.label}</p>
-                  <p className="mt-1 break-all font-mono text-[10.5px] tracking-normal text-muted transition-colors duration-500 group-hover:text-white/70 sm:text-[11px]">
+                  <p className="mt-1 break-all text-[12.5px] text-muted transition-colors duration-500 group-hover:text-white/75">
                     {s.handle}
                   </p>
                   <p className="mt-2 hidden text-[13.5px] leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/80 sm:block">

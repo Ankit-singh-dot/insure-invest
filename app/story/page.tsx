@@ -5,7 +5,7 @@ import { Team } from "@/components/sections/mission";
 import { ContactBanner } from "@/components/sections/contact";
 
 export const metadata: Metadata = {
-  title: "Story, Values & Team | Insure & Invest",
+  title: "Story, Values & Team | Insure and Invest",
   description:
     "Two generations, one mission since 1999. Meet Chetan Vora, Dhairya Vora, our values, and the team behind every family's plan.",
 };

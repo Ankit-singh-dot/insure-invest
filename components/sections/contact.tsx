@@ -32,7 +32,7 @@ function EnquiryForm() {
     const phone = String(data.get("phone") || "").trim();
     const note = String(data.get("note") || "").trim();
     const text = [
-      `Hello Insure & Invest, I'm ${name}.`,
+      `Hello Insure and Invest, I'm ${name}.`,
       `I'd like to know more about: ${interest}.`,
       phone && `You can reach me on ${phone}.`,
       note,
@@ -51,7 +51,7 @@ function EnquiryForm() {
       onSubmit={onSubmit}
       className="rounded-[8px] border border-white/20 bg-[#043871]/80 p-6 backdrop-blur-md md:p-8"
     >
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/75">
+      <p className="text-[14px] font-medium text-white/85">
         Send an enquiry
       </p>
 
@@ -200,7 +200,7 @@ export function Contact() {
               {contacts.map((c) => (
                 <Reveal key={c.name} className="bg-[#043871]/85 p-6">
                   <p className="serif text-2xl tracking-tight">{c.name}</p>
-                  <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/65">
+                  <p className="mt-1 text-[13px] text-white/75">
                     {c.role}
                   </p>
                   <ul className="mt-6 space-y-2">
@@ -286,7 +286,7 @@ export function Footer() {
               <Image src="/images/brand/shield.png" alt="" width={28} height={30} className="h-7 w-auto" />
             </span>
             <div>
-              <p className="serif text-xl">Insure &amp; Invest</p>
+              <p className="serif text-xl">Insure and Invest</p>
               <p className="text-[13px] text-white/70">Better Life. Better Returns.</p>
             </div>
           </div>
@@ -314,15 +314,20 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/privacy-policy" className="link-line hover:text-white">
+                  Privacy Policy
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>
 
         <p
           aria-hidden
-          className="serif mt-14 select-none whitespace-nowrap text-center text-[clamp(3rem,12.5vw,12.5rem)] leading-[0.8] tracking-[-0.045em] text-white/[0.08]"
+          className="serif mt-14 select-none whitespace-nowrap text-center text-[clamp(2.35rem,10.2vw,9.5rem)] leading-[0.85] tracking-[-0.04em] text-white/[0.08]"
         >
-          Insure &amp; Invest
+          Insure and Invest
         </p>
 
         <div className="flex flex-col gap-4 border-t border-white/15 py-8 text-[12px] leading-relaxed text-white/60 md:flex-row md:justify-between">

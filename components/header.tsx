@@ -51,7 +51,7 @@ export function Header() {
           <Link
             href="/"
             className="flex items-center gap-2.5"
-            aria-label="Insure & Invest, home"
+            aria-label="Insure and Invest, home"
             onClick={() => setOpen(false)}
           >
             <Image
@@ -62,7 +62,7 @@ export function Header() {
               className="h-[30px] w-auto"
             />
             <span className="serif text-[21px] leading-none tracking-tight text-ink">
-              Insure <span className="italic text-navy">&amp;</span> Invest
+              Insure <span className="italic text-navy">and</span> Invest
             </span>
           </Link>
 

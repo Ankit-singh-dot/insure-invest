@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/button";
@@ -16,6 +17,21 @@ const modes: { id: Mode; label: string }[] = [
   { id: "health", label: "Health Cover" },
   { id: "cover", label: "Life Cover" },
 ];
+
+const validModes = new Set<string>(modes.map((m) => m.id));
+
+function TabSync({ onSelect }: { onSelect: (m: Mode) => void }) {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get("tab");
+
+  useEffect(() => {
+    if (tab && validModes.has(tab)) {
+      onSelect(tab as Mode);
+    }
+  }, [tab, onSelect]);
+
+  return null;
+}
 
 function formatInr(amount: number) {
   return `₹${Math.round(amount).toLocaleString("en-IN")}`;
@@ -281,18 +297,18 @@ export function SipCalculator({
 
   const whatsappSummary = useMemo(() => {
     if (mode === "sip") {
-      return `Hello Insure & Invest, I tried your SIP calculator: ₹${monthlySip.toLocaleString("en-IN")}/month for ${sipYears} years${stepUp ? ` (${stepUp}% annual step-up)` : ""} at ${sipRate}% p.a. (est. ${formatInrShort(sipResult.total)}). I'd like help choosing the right plan.`;
+      return `Hello Insure and Invest, I tried your SIP calculator: ₹${monthlySip.toLocaleString("en-IN")}/month for ${sipYears} years${stepUp ? ` (${stepUp}% annual step-up)` : ""} at ${sipRate}% p.a. (est. ${formatInrShort(sipResult.total)}). I'd like help choosing the right plan.`;
     }
     if (mode === "goal") {
-      return `Hello Insure & Invest, I'm planning a goal of ${formatInrShort(goalAmount)} in ${goalYears} years (est. SIP ${formatInr(goalResult.requiredSip)}/month). I'd like to discuss a personalized plan.`;
+      return `Hello Insure and Invest, I'm planning a goal of ${formatInrShort(goalAmount)} in ${goalYears} years (est. SIP ${formatInr(goalResult.requiredSip)}/month). I'd like to discuss a personalized plan.`;
     }
     if (mode === "lumpsum") {
-      return `Hello Insure & Invest, I'd like to explore investing ${formatInrShort(lumpsumAmount)} for ${lumpsumYears} years.`;
+      return `Hello Insure and Invest, I'd like to explore investing ${formatInrShort(lumpsumAmount)} for ${lumpsumYears} years.`;
     }
     if (mode === "health") {
-      return `Hello Insure & Invest, I checked our family's health insurance estimate (${familyMembers} members${seniorParents > 0 ? ` + ${seniorParents} senior parents` : ""}, suggested cover ${formatInrShort(healthResult.recommended)}, existing ${formatInrShort(healthResult.existing)}). I'd like to review health & super top-up plans.`;
+      return `Hello Insure and Invest, I checked our family's health insurance estimate (${familyMembers} members${seniorParents > 0 ? ` + ${seniorParents} senior parents` : ""}, suggested cover ${formatInrShort(healthResult.recommended)}, existing ${formatInrShort(healthResult.existing)}). I'd like to review health & super top-up plans.`;
     }
-    return `Hello Insure & Invest, I checked my family's life cover estimate (recommended ${formatInrShort(coverResult.recommended)}, current ${formatInrShort(coverResult.existing)}). I'd like an insurance review.`;
+    return `Hello Insure and Invest, I checked my family's life cover estimate (recommended ${formatInrShort(coverResult.recommended)}, current ${formatInrShort(coverResult.existing)}). I'd like an insurance review.`;
   }, [
     mode,
     monthlySip,
@@ -341,6 +357,9 @@ export function SipCalculator({
       id="calculator"
       className={cn("mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-24", className)}
     >
+      <Suspense fallback={null}>
+        <TabSync onSelect={setMode} />
+      </Suspense>
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
           <SectionLabel>Calculators</SectionLabel>
@@ -433,7 +452,7 @@ export function SipCalculator({
                       Increase your SIP each year as income grows
                     </p>
                   </div>
-                  <span className="font-mono text-[13px] font-medium text-navy">
+                  <span className="text-[13px] font-semibold tabular-nums text-navy">
                     {stepUp}% / yr
                   </span>
                 </div>
@@ -653,7 +672,7 @@ export function SipCalculator({
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-6">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                    <p className="text-[13px] font-medium text-muted">
                       {mode === "goal"
                         ? `Required monthly SIP for ${goalYears} years`
                         : `Estimated value after ${mode === "sip" ? sipYears : lumpsumYears} years`}
@@ -675,7 +694,7 @@ export function SipCalculator({
 
                   <div className="flex gap-6 sm:gap-8">
                     <div>
-                      <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                      <p className="flex items-center gap-2 text-[12.5px] font-medium text-muted">
                         <span className="size-2 rounded-full bg-navy" />
                         Invested
                       </p>
@@ -684,7 +703,7 @@ export function SipCalculator({
                       </p>
                     </div>
                     <div>
-                      <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                      <p className="flex items-center gap-2 text-[12.5px] font-medium text-muted">
                         <span className="size-2 rounded-full bg-leaf" />
                         Est. returns
                       </p>
@@ -766,7 +785,7 @@ export function SipCalculator({
                       );
                     })}
                   </div>
-                  <div className="mt-2 flex justify-between font-mono text-[10.5px] text-muted">
+                  <div className="mt-2 flex justify-between text-[12px] tabular-nums text-muted">
                     <span>Yr {chartBars[0]?.year}</span>
                     <span>Yr {chartBars[Math.floor(chartBars.length / 2)]?.year}</span>
                     <span>Yr {chartBars[chartBars.length - 1]?.year}</span>
@@ -777,7 +796,7 @@ export function SipCalculator({
           ) : mode === "health" ? (
             <div className="space-y-6">
               <div className="border-b border-rule pb-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                <p className="text-[13px] font-medium text-muted">
                   Suggested total hospitalisation cover
                 </p>
                 <p className="serif mt-2 text-[clamp(2.2rem,4.5vw,3.4rem)] leading-none tracking-[-0.03em] tabular-nums text-ink">
@@ -790,7 +809,7 @@ export function SipCalculator({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-[6px] border border-rule bg-paper p-5">
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[12.5px] font-medium text-muted">
                     Your existing base policy
                   </p>
                   <p className="serif mt-2 text-2xl tabular-nums text-ink">
@@ -798,7 +817,7 @@ export function SipCalculator({
                   </p>
                 </div>
                 <div className="rounded-[6px] border border-rule bg-paper p-5">
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[12.5px] font-medium text-muted">
                     Suggested Super Top-Up
                   </p>
                   <p
@@ -827,12 +846,15 @@ export function SipCalculator({
                   <strong>Super Top-Up policy</strong> keeps premiums low while
                   protecting your savings from major hospital bills.
                 </p>
+                <p className="mt-3 rounded-[6px] bg-paper px-3.5 py-2.5 text-[12px] leading-relaxed text-muted">
+                  Formula: [Base ({metroCity ? "₹10 L Metro" : "₹7 L Tier-2"}) + Extra Members ({metroCity ? "₹2.5 L" : "₹1.5 L"} each) + Senior Parents ({metroCity ? "₹5 L" : "₹3 L"} each)] rounded up to ₹5 L − Existing Cover
+                </p>
               </div>
             </div>
           ) : (
             <div className="space-y-6">
               <div className="border-b border-rule pb-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                <p className="text-[13px] font-medium text-muted">
                   Suggested life cover (12× income + obligations)
                 </p>
                 <p className="serif mt-2 text-[clamp(2.2rem,4.5vw,3.4rem)] leading-none tracking-[-0.03em] tabular-nums text-ink">
@@ -845,7 +867,7 @@ export function SipCalculator({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-[6px] border border-rule bg-paper p-5">
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[12.5px] font-medium text-muted">
                     Your existing cover
                   </p>
                   <p className="serif mt-2 text-2xl tabular-nums text-ink">
@@ -853,7 +875,7 @@ export function SipCalculator({
                   </p>
                 </div>
                 <div className="rounded-[6px] border border-rule bg-paper p-5">
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[12.5px] font-medium text-muted">
                     Protection gap to review
                   </p>
                   <p
@@ -878,6 +900,9 @@ export function SipCalculator({
                   Your current policies cover {investedRatio}% of the illustrative
                   12× income benchmark. Consider pairing term life cover with a
                   health super top-up policy.
+                </p>
+                <p className="mt-3 rounded-[6px] bg-paper px-3.5 py-2.5 text-[12px] leading-relaxed text-muted">
+                  Formula: (12 × Annual Income) + Loans &amp; Liabilities − Existing Life Cover
                 </p>
               </div>
             </div>

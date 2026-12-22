@@ -49,14 +49,14 @@ function ReviewCard({
       </div>
 
       <div className="mt-6 flex items-center gap-3 border-t border-rule pt-4">
-        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-navy-soft font-mono text-[11px] font-medium text-navy">
+        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-navy-soft text-[12px] font-semibold text-navy">
           {initials(review.name)}
         </span>
         <div className="min-w-0">
           <p className="serif truncate text-[1.1rem] leading-tight text-ink">
             {review.name}
           </p>
-          <p className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <p className="truncate text-[12px] text-muted">
             {review.meta}
           </p>
         </div>
@@ -143,7 +143,7 @@ export function Testimonials() {
                   ))}
                 </span>
               </div>
-              <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+              <p className="mt-1 text-[12.5px] text-muted">
                 {googleRating.count} Google reviews · Vile Parle East
               </p>
             </div>

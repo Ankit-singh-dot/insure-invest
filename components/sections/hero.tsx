@@ -19,7 +19,7 @@ function SealBadge() {
             d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"
           />
         </defs>
-        <text className="fill-navy font-mono text-[8px] uppercase tracking-[0.18em]">
+        <text className="fill-navy font-sans text-[8.5px] font-medium tracking-[0.14em]">
           <textPath href="#seal-circle">{text}</textPath>
         </text>
       </svg>
@@ -42,21 +42,21 @@ const heroMoments = [
     sub: "Hospital cover without traps",
     src: "/images/lively/indian-health-doctor.jpg",
     alt: "Friendly Indian doctor smiling with an Indian family in a sunlit clinic",
-    href: "/services#insurance",
+    href: "/calculators?tab=health",
   },
   {
     label: "Term & Life Cover",
     sub: "Protecting family income",
     src: "/images/lively/insurance-term-shield.jpg",
     alt: "Father guiding his laughing young son on a bicycle along a leafy path",
-    href: "/services#insurance",
+    href: "/calculators?tab=cover",
   },
   {
     label: "Steady SIP Investing",
     sub: "Goal-based compounding",
     src: "/images/web/coin-five.jpg",
     alt: "Indian five rupee coin resting on currency notes",
-    href: "/calculators",
+    href: "/calculators?tab=sip",
   },
   {
     label: "Tax & Early Freedom",
@@ -112,15 +112,15 @@ export function Hero() {
             <Reveal delay={0.5}>
               <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-rule pt-6">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                    Managed
+                  <dt className="text-[12.5px] font-medium text-muted">
+                    AUM Managed
                   </dt>
                   <dd className="serif mt-1 text-2xl tracking-tight text-ink sm:text-3xl">
                     ₹30 <span className="text-navy">Cr+</span>
                   </dd>
                 </div>
                 <div className="border-l border-rule pl-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  <dt className="text-[12.5px] font-medium text-muted">
                     Insurance book
                   </dt>
                   <dd className="serif mt-1 text-2xl tracking-tight text-ink sm:text-3xl">
@@ -128,7 +128,7 @@ export function Hero() {
                   </dd>
                 </div>
                 <div className="border-l border-rule pl-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  <dt className="text-[12.5px] font-medium text-muted">
                     Families
                   </dt>
                   <dd className="serif mt-1 text-2xl tracking-tight text-ink sm:text-3xl">

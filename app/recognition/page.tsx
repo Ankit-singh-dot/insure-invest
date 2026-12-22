@@ -5,7 +5,7 @@ import { Social } from "@/components/sections/social";
 import { ContactBanner } from "@/components/sections/contact";
 
 export const metadata: Metadata = {
-  title: "Rewards & Recognition | Insure & Invest",
+  title: "Rewards & Recognition | Insure and Invest",
   description:
     "Two decades of recognised performance across India, Sri Lanka, and Thailand, 2× MDRT qualifier, and 4.9★ Google reviews from clients.",
 };

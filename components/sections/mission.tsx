@@ -33,7 +33,7 @@ export function Recognition() {
               ].map(([n, l]) => (
                 <div key={l} className="px-4 py-5 first:pl-0">
                   <p className="serif text-3xl tracking-tight text-ink md:text-4xl">{n}</p>
-                  <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="mt-1 text-[13px] text-muted">
                     {l}
                   </p>
                 </div>
@@ -77,7 +77,7 @@ export function Recognition() {
                   {a.year}
                 </span>
                 {a.place && (
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span className="text-[12.5px] font-medium text-muted">
                     {a.place}
                   </span>
                 )}

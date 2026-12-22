@@ -41,7 +41,7 @@
   --color-amber-soft: var(--amber-soft);
 
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-geist-sans);
   --font-serif: var(--font-newsreader);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
